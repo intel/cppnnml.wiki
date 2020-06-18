@@ -60,4 +60,4 @@ Neural networks within tinymind are defined thru template parameters as well as 
 
 **OutputLayerConfiguration** - Output layer configuration which configures the neural network's output layer as either feed forward or classifier type.
 
-Neural Network Class Diagram
+![Neural Network Class Diagram](https://github.com/intel/cppnnml/blob/master/uml/nn/nn_class.png)
