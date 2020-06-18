@@ -59,3 +59,5 @@ Neural networks within tinymind are defined thru template parameters as well as 
 **RecurrentConnectionDepth** - Recurrent connection depth(i.e. number of backwards time steps to save in the recurrent layer).
 
 **OutputLayerConfiguration** - Output layer configuration which configures the neural network's output layer as either feed forward or classifier type.
+
+Neural Network Class Diagram
