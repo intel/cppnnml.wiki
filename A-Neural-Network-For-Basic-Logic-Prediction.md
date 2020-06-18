@@ -2,6 +2,7 @@
 One can design a neural network to learn to predict the outcome of basic logic. I know this because I have done it myself! In this tutorial, I will demonstrate how to instantiate, train and use a tinymind neural network to learn to predict: XOR, OR, AND, as well as NOR. I will also demonstrate storing off the trained neural network parameters for later use in a new instance of the neural network.
 # Tinymind Neural Networks
 Neural networks within tinymind are defined thru template parameters as well as policy classes.
+## Neural Network Template Parameters
 
 `template<`       
 `typename ValueType,`
@@ -60,4 +61,5 @@ Neural networks within tinymind are defined thru template parameters as well as 
 
 **OutputLayerConfiguration** - Output layer configuration which configures the neural network's output layer as either feed forward or classifier type.
 
+## Neural Network Class Diagram
 ![Neural Network Class Diagram](https://github.com/intel/cppnnml/blob/master/uml/nn/nn_class.png)
