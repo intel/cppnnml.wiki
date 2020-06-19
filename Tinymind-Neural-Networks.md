@@ -1,5 +1,5 @@
 # Tinymind Neural Networks
-Neural networks within tinymind are defined thru template parameters, both types as well as policy classes. Since the code is implemented using C++ templates, this allows us to instantiate very small neural networks. You only compile what you want and do not need to lug around a huge runtime library which contains a bunch of code you may never use. You can define a very specific set of neural network(s) for a very specific set of type(s) and that's all you get.
+Neural networks within tinymind are defined thru template parameters, both types as well as policy classes. Since the code is implemented using C++ templates, this allows us to instantiate very small neural networks. You only compile what you need and do not have to lug around a huge runtime library which contains a bunch of code you may never use. You can define a very specific set of neural network(s) for a very specific set of type(s) and that's all you get.
 ## Neural Network Template Parameters
 
 `template<`       
