@@ -49,7 +49,7 @@ Neural networks within tinymind are defined thru template parameters, both types
 
 **IsTrainable** - Compile time flag to indicate whether or not the neural network is trainable. Non-trainable neural networks consume less space as code and data required for trainable neural networks is not compiled into the binary image. Tinymind neural networks can have their weights, biases, etc. loaded from the outside world so that non-trainable neural networks can have their values initialized to trained ones.
 
-**BatchSize** - Batch size for trainable neural networks who want to accumulate a BatchSize amount of samples before training.
+**BatchSize** - Batch size for trainable neural networks who want to accumulate a BatchSize amount of samples before back-propagating the error thru the network.
 
 **HasRecurrentLayer** - Compile time flag which configures the neural network's hidden as either purely feed-forward or recurrent.
 
@@ -60,4 +60,5 @@ Neural networks within tinymind are defined thru template parameters, both types
 **OutputLayerConfiguration** - Output layer configuration which configures the neural network's output layer as either feed forward or classifier type.
 
 ## Neural Network Class Diagram
+The parent class for all tinymind neural networks is MultilayerPerceptron. This class is configured via the template parameters to have the desired behavior. Some instances of the template parameters are instantiated within the class, while others are simple used by the class via static function calls. A simple class diagram of MultilayerPerceptron and its relationship to others is presented below.
 ![Neural Network Class Diagram](https://github.com/intel/cppnnml/blob/master/uml/nn/nn_class.png)
