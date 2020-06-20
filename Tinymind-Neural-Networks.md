@@ -65,4 +65,4 @@ The parent class for all tinymind neural networks is MultilayerPerceptron. This 
 
 ## Neural Network System Sequence Diagram
 The simple flow thru a feed-forward neural network is documented here.
-[Simple Feed Forward SSD](https://github.com/intel/cppnnml/blob/master/uml/nn/nn_ssd.png)
+![Simple Feed Forward SSD](https://github.com/intel/cppnnml/blob/master/uml/nn/nn_ssd.png)
