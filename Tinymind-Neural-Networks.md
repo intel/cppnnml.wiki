@@ -62,3 +62,6 @@ Neural networks within tinymind are defined thru template parameters, both types
 ## Neural Network Class Diagram
 The parent class for all tinymind neural networks is MultilayerPerceptron. This class is configured via the template parameters to have the desired behavior. Some instances of the template parameters are instantiated within the class, while others are simple used by the class via static function calls. A simple class diagram of MultilayerPerceptron and its relationship to others is presented below.
 ![Neural Network Class Diagram](https://github.com/intel/cppnnml/blob/master/uml/nn/nn_class.png)
+
+# Neural Network System Sequence Diagram
+The simple flow thru a feed-forward neural network is documented here.
