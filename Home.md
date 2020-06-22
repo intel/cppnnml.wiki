@@ -5,4 +5,4 @@ My inspiration for these libraries is Andrei Alexandrescu's [Modern C++ Design](
 
 Today, tinymind provides: Feed-forward neural networks, recurrent neural networks, Q format, and Q learning.
 
-See the wiki pages and tutorials which document how to use the code within tinymind to instantiate and run neural networks as well as machine learning algorithms on virtually any device which has C++ compiler support.
+See the wiki pages and tutorials which document how the code is designed as well as how to use the code within tinymind to instantiate and run neural networks as well as machine learning algorithms on virtually any device which has C++ compiler support.
