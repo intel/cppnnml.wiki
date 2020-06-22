@@ -8,12 +8,12 @@ One downside of this minimalist approach is that there will be files created wit
 For this post I was using g++ (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0.
 
 # Include paths
-To build the unit tests, you'll need to add the cpp folder within the directory where you've cloned cppnnml to your include path. This folder contains all of the C++ template header files (.hpp) as well as the one .cpp file (lookupTables.cpp) that you will need if you're going to compile and run neural networks unit test. You'll also need to make sure to add the directory where you've placed the Boost C++ libraries to your include path.
+To build the unit tests, you'll need to add the cpp folder within the directory where you've cloned cppnnml to your include path. This folder contains all of the C++ template header files (.hpp) as well as the one .cpp file (lookupTables.cpp) that you will need if you're going to compile and run neural networks unit test. You'll also need to make sure to add the directory where you've placed the [Boost C++ Libraries](https://www.boost.org/) to your include path.
 
 # Preprocessor
 Depending upon the unit test you're building, you will need to ensure certain preprocessor symbols are defined.
 ## Q-Format
-The [Q-Format](https://github.com/intel/cppnnml/wiki/Q-Format) unit test needs the preprocessor symbol, `ENABLE_OSTREAMS`, defined. This is due to the Boost C++ unit test library. It needs to be able to out expected and actual values during unit tests. Starting at the repo base directory, navigate to unit_test\qformat and issue the following command to compile the unit test:
+The [Q-Format](https://github.com/intel/cppnnml/wiki/Q-Format) unit test needs the preprocessor symbol, `ENABLE_OSTREAMS`, defined. This is due to the [Boost C++ Libraries](https://www.boost.org/) unit test library. It needs to be able to out expected and actual values during unit tests. Starting at the repo base directory, navigate to unit_test\qformat and issue the following command to compile the unit test:
 
 `g++ -o qformat_unit_test qformat_unit_test.cpp -DENABLE_OSTREAMS -I../../cpp -I~/code/boost_1_73_0`
 
