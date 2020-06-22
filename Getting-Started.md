@@ -3,6 +3,8 @@ Tinymind has been compiled to run both on PCs, running either Linux or Windows, 
 
 Here I will be taking a minimalist approach. I will be documenting how to build each unit test project on the command line under Linux. If you want something fancier like CMake, VSCode, Visual Studio, etc. then you should be able to use this simple example as a guide for how to set up your build system of choice.
 
+For this post I was using g++ (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0.
+
 # Include paths
 To build the unit tests, you'll need to add the cpp folder within the directory where you've cloned cppnnml to your include path. This folder contains all of the C++ template header files (.hpp) as well as the one .cpp file (lookupTables.cpp) that you will need if you're going to compile and run neural networks unit test. You'll also need to make sure to add the directory where you've placed the Boost C++ libraries to your include path.
 
