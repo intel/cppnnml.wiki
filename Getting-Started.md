@@ -13,5 +13,12 @@ The Q-Format unit test needs the preprocessor symbol, `ENABLE_OSTREAMS`, defined
 You can see that I have installed the Boost C++ libraries version 1.73.0 at ~/code. If you have the libraries installed 
 elsewhere you will need to specify that path. If you have them install under /usr/include/boost, you can leave this include path off of the command line altogether.
 
+If everything is configured correctly, you should see:
+
+`Running 10 test cases...`
+
+`*** No errors detected`
+
+
 ## Q-Learning
 The Q-Learning unit test also needs the preprocessor symbol, `ENABLE_OSTREAMS`, defined. Since the unit tests uses [Q-Format](https://github.com/intel/cppnnml/wiki/Q-Format) types, we need to define the stream operator for the unit test builds.
