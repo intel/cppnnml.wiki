@@ -1,5 +1,5 @@
 # Introduction
-Q Format is a binary, fixed-point number format. Tinymind contains a template library which allows us to specify the number of integer as well as the number of fractional bits as template parameters. Q format can be used in lieu of floating point numbers when fixed-point precision is adequate (or when we don't have an FPU at all!).
+[Q-Format](https://en.wikipedia.org/wiki/Q_(number_format)) is a binary, fixed-point number format. Tinymind contains a template library which allows us to specify the number of integer as well as the number of fractional bits as template parameters. Q-Format can be used in lieu of floating point numbers when fixed-point precision is adequate (or when we don't have an FPU at all!).
 # Tinymind QValue
 Tinymind contains a C++ template library for defining and using Q format value. The template class is called QValue. The template declaration is here:
 
