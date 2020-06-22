@@ -18,7 +18,7 @@ The [Q-Format](https://github.com/intel/cppnnml/wiki/Q-Format) unit test needs t
 `g++ -o qformat_unit_test qformat_unit_test.cpp -DENABLE_OSTREAMS -I../../cpp -I~/code/boost_1_73_0`
 
 You can see that I have installed the Boost C++ libraries version 1.73.0 at ~/code. If you have the libraries installed 
-elsewhere you will need to specify that path. If you have them install under /usr/include/boost, you can leave this include path off of the command line altogether.
+elsewhere you will need to specify that path. If you have them installed under /usr/include/boost, you can leave this include path off of the command line altogether.
 
 If everything is configured correctly, you should see:
 
