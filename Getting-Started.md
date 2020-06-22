@@ -73,7 +73,7 @@ The tie into the code can be found [here](https://github.com/intel/cppnnml/blob/
 
 `#endif // (defined(TINYMIND_USE_SIGMOID_8_8))`
 
-We use the preprocessor to cull out any LUTs we don't need and only include the ones we're actually going to use. So, from the command line above, you can see which [activation function](https://en.wikipedia.org/wiki/Activation_function.)<->[Q-Format](https://github.com/intel/cppnnml/wiki/Q-Format) types are used by the unit test.
+We use the preprocessor to cull out any LUTs we don't need and only include the ones we're actually going to use. So, from the command line above, you can see which [activation function](https://en.wikipedia.org/wiki/Activation_function)<->[Q-Format](https://github.com/intel/cppnnml/wiki/Q-Format) types are used by the unit test.
 
 If everything is configured correctly, you should see this output after running the neural network unit tests:
 
