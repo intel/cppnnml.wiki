@@ -37,3 +37,16 @@ If everything is configured correctly, you should see:
 `Running 12 test cases...`
 
 `*** No errors detected`
+
+Neural Networks
+The neural networks unit test is a bit more complicated. We unit test every supported configuration of neural network provided by tinymind. This means that some of the unit tests will be testing neural networks using [Q-Format](https://github.com/intel/cppnnml/wiki/Q-Format) values as the value type (tinymind::QValue). When tinymind::QValue is used as the value type for the neural network, we need to use lookup tables (LUTs) for neural network activation functions. To keep the code and data footprint small, we are required to tell the compiler which LUTs to compile. We don't want to compiler what we're not going to use. So, we need to compile LUTs for every QValue<->Activation function pair the unit test instantiates.
+
+The command line to compile the neural network unit test is a bit longer than either Q-Format or Q-Learing:
+
+`g++ -o nn_unit_test nn_unit_test.cpp ../../cpp/lookupTables.cpp -DENABLE_OSTREAMS -DTINYMIND_USE_SIGMOID_8_8 -DTINYMIND_USE_SIGMOID_16_16 -DTINYMIND_USE_LOG_16_16 -DTINYMIND_USE_TANH_8_8 -DTINYMIND_USE_TANH_8_24 -DTINYMIND_USE_TANH_16_16 -DTINYMIND_USE_EXP_16_16 -I../../cpp -I../../apps/include -I~/code/boost_1_73_0`
+
+If everything is configured correctly, you should see this output after running the neural network unit tests:
+
+`Running 37 test cases...`
+
+`*** No errors detected`
