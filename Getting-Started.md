@@ -3,6 +3,8 @@ Tinymind has been compiled to run both on PCs, running either Linux or Windows, 
 
 Here I will be taking a minimalist approach. I will be documenting how to build each unit test project on the command line under Linux. If you want something fancier like CMake, VSCode, Visual Studio, etc. then you should be able to use this simple example as a guide for how to set up your build system of choice.
 
+One downside of this minimalist approach is that there will be files created within your repository path which will show up when using git. You don't want to add any of this to the repo. So, if you want to avoid the hassle of deleting the created files, simply run the same command line below from a different folder and adjust the path to the source file(s) accordingly.
+
 For this post I was using g++ (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0.
 
 # Include paths
