@@ -71,3 +71,4 @@ Tinymind does not assume anything about the environment within which the neural 
 ### Training
 The simple training flow thru a feed-forward neural network is documented here.
 ![Simple Neural Network Training](https://github.com/intel/cppnnml/blob/master/uml/nn/nn_ssd_train_pt1.png)
+In the feed-forward pass, inputs are fed into the neural network. The neural network calculates the predicted output values and stores them in the OutputLayer. When `calculateError` is called, the error between the predicted output and the actual output fed into the neural network is returned to the caller. If the delta between the neural network calculated outputs and known outputs is too large, the creator of the neural network can call the `trainNetwork` API to force the neural network to back-propagate the calculated error thru the network layers and update the connection weights to try and minimize this error on the next invocation.
