@@ -69,4 +69,4 @@ When the neural network is initialized, it has to configure itself by calling up
 ![Neural Network Initialization](https://github.com/intel/cppnnml/blob/master/uml/nn/nn_ssd_init.png)
 ### Training
 The simple training flow thru a feed-forward neural network is documented here.
-![Simple Neural Network Training](https://github.com/intel/cppnnml/blob/master/uml/nn/nn_ssd_ff.png)
+![Simple Neural Network Training](https://github.com/intel/cppnnml/blob/master/uml/nn/nn_ssd_train_pt1.png)
