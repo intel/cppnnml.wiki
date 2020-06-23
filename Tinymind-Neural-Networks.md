@@ -67,6 +67,7 @@ The parent class for all tinymind neural networks is MultilayerPerceptron. This 
 ### Initialization
 When the neural network is initialized, it has to configure itself by calling upon its TransferFunctionsPolicy. From its TransferFunctionsPolicy it gets initial weight values, initial learning rate, etc.
 ![Neural Network Initialization](https://github.com/intel/cppnnml/blob/master/uml/nn/nn_ssd_init.png)
+Tinymind does not assume anything about the environment within which the neural network is instantiated. This is why it relies upon the presence of a policy class, TransferFunctionsPolicy. This makes the code more portable in that is does assume the presence of random number generation hardware. It also does not initialize the network itself. It relies upon the policy class to handle that in any way it desires.
 ### Training
 The simple training flow thru a feed-forward neural network is documented here.
 ![Simple Neural Network Training](https://github.com/intel/cppnnml/blob/master/uml/nn/nn_ssd_train_pt1.png)
