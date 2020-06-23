@@ -63,6 +63,10 @@ Neural networks within tinymind are implemented using C++ templates and cusomtiz
 The parent class for all tinymind neural networks is MultilayerPerceptron. This class is configured via the template parameters to have the desired behavior. Some instances of the template parameters are instantiated within the class, while others are simple used by the class via static function calls. A simple class diagram of MultilayerPerceptron and its relationship to others is presented below.
 ![Neural Network Class Diagram](https://github.com/intel/cppnnml/blob/master/uml/nn/nn_class.png)
 
-## Neural Network System Sequence Diagram
+## Neural Network System Sequence Diagrams
+### Initialization
+When the neural network is initialized, it has to configure itself by calling upon its environment. From its environment it gets initial weight values, initial learning rate, etc.
+![Neural Network Initialization](https://github.com/intel/cppnnml/blob/master/uml/nn/nn_ssd_init.png)
+### Feed-Forward
 The simple flow thru a feed-forward neural network is documented here.
-![Simple Feed Forward SSD](https://github.com/intel/cppnnml/blob/master/uml/nn/nn_ssd.png)
+![Simple Feed Forward SSD](https://github.com/intel/cppnnml/blob/master/uml/nn/nn_ssd_ff.png)
