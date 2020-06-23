@@ -65,7 +65,7 @@ The parent class for all tinymind neural networks is MultilayerPerceptron. This 
 
 ## Neural Network System Sequence Diagrams
 ### Initialization
-When the neural network is initialized, it has to configure itself by calling upon its environment. From its environment it gets initial weight values, initial learning rate, etc.
+When the neural network is initialized, it has to configure itself by calling upon its TransferFunctionsPolicy. From its TransferFunctionsPolicy it gets initial weight values, initial learning rate, etc.
 ![Neural Network Initialization](https://github.com/intel/cppnnml/blob/master/uml/nn/nn_ssd_init.png)
 ### Feed-Forward
 The simple flow thru a feed-forward neural network is documented here.
