@@ -260,6 +260,8 @@ This defines a Q-Format type which uses 8 bits to represent the fixed portion as
 # Using QValues
 From the unit test ([qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp)) we can study how QValues are used. Since we should be supporting all common mathematical operators, we can treat them as if they are normal PODs (plain-old data).
 
+## Addition
+
 `BOOST_AUTO_TEST_CASE(test_case_addition)`
 
 `{`
@@ -294,4 +296,64 @@ From the unit test ([qformat_unit_test.cpp](https://github.com/intel/cppnnml/blo
 
 `...`
 
-We can add both other QValues of the same type as well as integers which have the same underlying representation of the full value.
+We can add both other QValues of the same type as well as integers which have the same underlying representation of the full value. Subtraction is similar.
+
+## Subtraction
+
+`BOOST_AUTO_TEST_CASE(test_case_subtraction)`
+
+`{`
+
+    `UnsignedQ8_8Type uQ0(1, 1);`
+
+    `UnsignedQ8_8Type uQ1(0, 1);`
+
+    `UnsignedQ8_8Type uQ2(0, 0xFF);`
+
+    `UnsignedQ8_8Type uQ3;`
+
+    `SignedQ8_8Type Q0(1, 0);`
+
+    `SignedQ8_8Type Q1(-1, 0);`
+
+    `SignedQ8_8Type Q2(1, 0);`
+
+    `SignedQ8_8Type Q3;`
+
+`...`
+
+    `uQ3 = uQ0 - uQ1;`
+    `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x100) == uQ3.getValue());`
+
+    `uQ3 = uQ3 - uQ2;`
+    `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x1) == uQ3.getValue());`
+
+    `uQ0 -= 0;`
+    `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x101) == uQ0.getValue());`
+
+    `uQ0 -= uQ1;`
+    `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x100) == uQ0.getValue());`
+
+    `uQ0 -= 1;`
+    `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0xFF) == uQ0.getValue());`
+
+    `uQ0 -= uQ2;`
+    `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0) == uQ0.getValue());`
+
+    `Q0 -= 0;`
+    `BOOST_TEST(static_cast<SignedQ8_8Type::FullWidthValueType>(0x100) == Q0.getValue());`
+
+    `Q0 -= Q1;`
+    `BOOST_TEST(static_cast<SignedQ8_8Type::FullWidthValueType>(0x200) == Q0.getValue());`
+
+    `Q0 -= Q2;`
+    `BOOST_TEST(static_cast<SignedQ8_8Type::FullWidthValueType>(0x100) == Q0.getValue());`
+
+    `Q0 -= Q2;`
+    `BOOST_TEST(static_cast<SignedQ8_8Type::FullWidthValueType>(0x0) == Q0.getValue());`
+
+    `Q0 -= Q2;`
+    `BOOST_TEST(static_cast<SignedQ8_8Type::FullWidthValueType>(0xFF00) == Q0.getValue());`
+
+Here I am showing both signed as well as unsigned Q-Format types.
+
