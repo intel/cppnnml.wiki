@@ -1,3 +1,3 @@
 # Q-Learning
 [Reinforcement learning](https://en.wikipedia.org/wiki/Reinforcement_learning) (RL) is an area of machine learning which aims at solving a particular kind of problem where decision making is sequential, and its objective is long-term, such as game playing, robotics, resource management, or logistics[[1]](https://blog.floydhub.com/an-introduction-to-q-learning-reinforcement-learning/). [Q-Learning](https://en.wikipedia.org/wiki/Q-learning) is a model-free RL algorithm to learn a policy telling an agent what action to take under what circumstances. 
-Tinymind implements Q-Learner using a table to represent a pair of State and Action in a given Environment. Note that "_**Q**_" of Q-Learner denotes "_**Q**_uality" of action taken on a state.  
+Tinymind implements Q-Learner using a table to represent a pair of State and Action in a given Environment. Note that "**Q**" of Q-Learner denotes "**Q**uality" of action taken on a state.  
