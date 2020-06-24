@@ -259,101 +259,35 @@ Let's look at an example. From the unit test ([qformat_unit_test.cpp](https://gi
 This defines a Q-Format type which uses 8 bits to represent the fixed portion as well as 8 bits to represent the fractional portion of the Q-Format value. We have chosen unsigned via the template parameter `false`. The rounding policy is overridden from the default of `TruncatePolicy` to `RoundUpPolicy`. By inspecting the QTypeChooser code you can see that we will choose a uint16_t for both fixed part as well as fractional part of the Q-Format value. Because we are using 8 bits for the fractional part, there are 256 unique values between 0 and 1. Our resolution is calculated to be 2^-8 or 0.00390625. To represent the value 1.5 in this format, we would write it as 0x180. This is the value 1 left-shifted by the number of fractional bits + 1/2 of the range provided by the fractional bits (i.e. 2^8 >> 1 or 2^7, which is 0x80).
 # Using QValues
 From the unit test ([qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp)) we can study how QValues are used. Since we should be supporting all common mathematical operators, we can treat them as if they are normal PODs (plain-old data).
-
 ## Addition
-
-`BOOST_AUTO_TEST_CASE(test_case_addition)`
-
-`{`
-
-    `UnsignedQ8_8Type uQ0(0, 0);`
-
-    `UnsignedQ8_8Type uQ1(0, 1);`
-
-    `UnsignedQ8_8Type uQ2(1, 1);`
-
-    `UnsignedQ8_8Type uQ3;`
-
-`...`
-
-    `uQ0 += 0;`
-    `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0) == uQ0.getValue());`
-
-    `uQ0 += uQ0;`
-    `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0) == uQ0.getValue());`
-
-    `uQ0 += uQ1;`
-    `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(1) == uQ0.getValue());`
-
-    `uQ0 += 1;`
-    `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(2) == uQ0.getValue());`
-
-    `uQ0 += uQ2;`
-    `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x103) == uQ0.getValue());`
-
-    `uQ3 = uQ1 + uQ2;`
-    `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x102) == uQ3.getValue());`
-
-`...`
-
-We can add both other QValues of the same type as well as integers which have the same underlying representation of the full value. Subtraction is similar.
-
+We can add both other QValues of the same type as well as integers which have the same underlying representation of the full value. See test_case_addition in [qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp).
 ## Subtraction
+We can subtract QValues form other QValues of the same type as well as subtract integers from QValues. See test_case_subtraction in [qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp).
+## Pre/Post Increment and Decrement
+Both pre and post increment and decrement are supported for both signed as well as unsigned Q-Format types. See test_case_increment_decrement in [qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp).
+## Multiplication
+QValues can be multiplied by each other as well as by integer values, just like normal PODs. See test_case_multiplication in [qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp).
+## Division
+QValues can be divided by each other as well as by integers just like normal PODs. See test_case_division in [qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp).
+## Comparators
+QValues can be compared against other QValues as well as against integers. See test_case_comparators in [qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp).
+## Conversion
+QValues can be assigned values after conversion from another QValue type. See test_case_conversion in [qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp). To support conversion, QValue defines a template method
 
-`BOOST_AUTO_TEST_CASE(test_case_subtraction)`
+`template<typename OtherQValueType>`
+
+`void convertFromOtherQValueType(const OtherQValueType& other)`
 
 `{`
 
-    `UnsignedQ8_8Type uQ0(1, 1);`
+    `typedef typename ShiftPolicy<`
+                                `typename OtherQValueType::FractionalPartFieldType,`
+                                `FractionalPartFieldType,`
+                                `OtherQValueType::NumberOfFractionalBits,`
+                                `NumberOfFractionalBits>::ShiftPolicyType ShiftPolicyType;`
 
-    `UnsignedQ8_8Type uQ1(0, 1);`
+    `mFixedPart = static_cast<FixedPartFieldType>(other.getFixedPart());`
 
-    `UnsignedQ8_8Type uQ2(0, 0xFF);`
+    `mFractionalPart = ShiftPolicyType::shift(other.getFractionalPart());`
 
-    `UnsignedQ8_8Type uQ3;`
-
-    `SignedQ8_8Type Q0(1, 0);`
-
-    `SignedQ8_8Type Q1(-1, 0);`
-
-    `SignedQ8_8Type Q2(1, 0);`
-
-    `SignedQ8_8Type Q3;`
-
-`...`
-
-    `uQ3 = uQ0 - uQ1;`
-    `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x100) == uQ3.getValue());`
-
-    `uQ3 = uQ3 - uQ2;`
-    `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x1) == uQ3.getValue());`
-
-    `uQ0 -= 0;`
-    `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x101) == uQ0.getValue());`
-
-    `uQ0 -= uQ1;`
-    `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x100) == uQ0.getValue());`
-
-    `uQ0 -= 1;`
-    `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0xFF) == uQ0.getValue());`
-
-    `uQ0 -= uQ2;`
-    `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0) == uQ0.getValue());`
-
-    `Q0 -= 0;`
-    `BOOST_TEST(static_cast<SignedQ8_8Type::FullWidthValueType>(0x100) == Q0.getValue());`
-
-    `Q0 -= Q1;`
-    `BOOST_TEST(static_cast<SignedQ8_8Type::FullWidthValueType>(0x200) == Q0.getValue());`
-
-    `Q0 -= Q2;`
-    `BOOST_TEST(static_cast<SignedQ8_8Type::FullWidthValueType>(0x100) == Q0.getValue());`
-
-    `Q0 -= Q2;`
-    `BOOST_TEST(static_cast<SignedQ8_8Type::FullWidthValueType>(0x0) == Q0.getValue());`
-
-    `Q0 -= Q2;`
-    `BOOST_TEST(static_cast<SignedQ8_8Type::FullWidthValueType>(0xFF00) == Q0.getValue());`
-
-Here I am showing both signed as well as unsigned Q-Format types.
-
+`}`
