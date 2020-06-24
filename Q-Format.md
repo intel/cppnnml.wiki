@@ -292,4 +292,6 @@ From the unit test ([qformat_unit_test.cpp](https://github.com/intel/cppnnml/blo
     `uQ3 = uQ1 + uQ2;`
     `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x102) == uQ3.getValue());`
 
+`...`
+
 We can add both other QValues of the same type as well as integers which have the same underlying representation of the full value.
