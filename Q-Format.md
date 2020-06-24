@@ -257,3 +257,39 @@ Let's look at an example. From the unit test ([qformat_unit_test.cpp](https://gi
 `typedef tinymind::QValue<8, 8, false, tinymind::RoundUpPolicy> UnsignedQ8_8Type;`
 
 This defines a Q-Format type which uses 8 bits to represent the fixed portion as well as 8 bits to represent the fractional portion of the Q-Format value. We have chosen unsigned via the template parameter `false`. The rounding policy is overridden from the default of `TruncatePolicy` to `RoundUpPolicy`. By inspecting the QTypeChooser code you can see that we will choose a uint16_t for both fixed part as well as fractional part of the Q-Format value. Because we are using 8 bits for the fractional part, there are 256 unique values between 0 and 1. Our resolution is calculated to be 2^-8 or 0.00390625. To represent the value 1.5 in this format, we would write it as 0x180. This is the value 1 left-shifted by the number of fractional bits + 1/2 of the range provided by the fractional bits (i.e. 2^8 >> 1 or 2^7, which is 0x80).
+Using QValues
+From the unit test ([qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp)) we can study how QValues are used. Since we should be supporting all common mathematical operators, we can treat them as if they are normal PODs (plain-old data).
+
+`BOOST_AUTO_TEST_CASE(test_case_addition)`
+
+`{`
+
+    `UnsignedQ8_8Type uQ0(0, 0);`
+
+    `UnsignedQ8_8Type uQ1(0, 1);`
+
+    `UnsignedQ8_8Type uQ2(1, 1);`
+
+    `UnsignedQ8_8Type uQ3;`
+
+`...`
+
+    `uQ0 += 0;`
+    `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0) == uQ0.getValue());`
+
+    `uQ0 += uQ0;`
+    `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0) == uQ0.getValue());`
+
+    `uQ0 += uQ1;`
+    `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(1) == uQ0.getValue());`
+
+    `uQ0 += 1;`
+    `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(2) == uQ0.getValue());`
+
+    `uQ0 += uQ2;`
+    `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x103) == uQ0.getValue());`
+
+    `uQ3 = uQ1 + uQ2;`
+    `BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x102) == uQ3.getValue());`
+
+We can add both other QValues of the same type as well as integers which have the same underlying representation of the full value.
