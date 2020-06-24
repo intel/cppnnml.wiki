@@ -250,6 +250,8 @@ The representation of the Q-Format value is stored within QValue as a union.
 
 `};`
 
+This allows us to operate upon Q-Format values as if they were regular integers. Most of the code within [qformat.hpp](https://github.com/intel/cppnnml/blob/master/cpp/qformat.hpp) is providing the operator overloads necessary to treat QValues as if they were regular integers.
+
 Let's look at an example. From the unit test ([qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp)):
 
 `typedef tinymind::QValue<8, 8, false, tinymind::RoundUpPolicy> UnsignedQ8_8Type;`
