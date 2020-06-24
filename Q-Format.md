@@ -291,3 +291,8 @@ QValues can be assigned values after conversion from another QValue type. See te
     `mFractionalPart = ShiftPolicyType::shift(other.getFractionalPart());`
 
 `}`
+
+This method makes use of compile-time type selection to choose the appropriate shift policy to apply when converting from some other QValue type to the QValue type being assigned.
+
+# Conclusion
+QValues represent Q-Format numbers for systems which either do not have floating point or for scenarios where a fixed point resolution is sufficient. QValues can be treated as normal PODs. Addition, subtraction, division, and multiplication can all be performed upon QValues as if they were plain old integers.
