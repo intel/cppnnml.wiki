@@ -28,7 +28,30 @@ Tinymind contains a C++ template library for defining and using Q format values.
 
 **QValueRoundingPolicy** - A [template template parameter](https://riptutorial.com/cplusplus/example/10838/template-template-parameters) which specifies a policy class to handle rounding. Tinymind provides 2 options but you can define your own as well. One option which tinymind provides is TruncatePolicy. This rounds the Q format value by dropping the lower bits (e.g. integer division does this). The other option which tinymind provides is RoundUpPolicy. RoundUpPolicy rounds up to the nearest fractional value.
 # Compile-Time Type Selection
-Tinymind uses compile-time type selection to choose the minimally-sized types for: Fixed part, fractional part, as well as the whole value representation (fixed + fractional). It does this via a template class whose purpose is to choose the optimal types, `QTypeChooser`.
+QValue uses compile-time type selection to choose the minimally-sized types for: Fixed part, fractional part, as well as the whole value representation (fixed + fractional).
+
+`template<unsigned NumFixedBits, unsigned NumFractionalBits, bool QValueIsSigned, template<typename, unsigned> class QValueRoundingPolicy = 
+TruncatePolicy>`
+
+`struct QValue`
+
+`{`
+
+    ...
+
+    `typedef typename QTypeChooser<NumberOfFixedBits, NumberOfFractionalBits, IsSigned>::FullWidthValueType                     FullWidthValueType;`
+
+    `typedef typename QTypeChooser<NumberOfFixedBits, NumberOfFractionalBits, IsSigned>::FixedPartFieldType                     FixedPartFieldType;`
+
+    `typedef typename QTypeChooser<NumberOfFixedBits, NumberOfFractionalBits, IsSigned>::FractionalPartFieldType                FractionalPartFieldType;`
+
+    `typedef typename QTypeChooser<NumberOfFixedBits, NumberOfFractionalBits, IsSigned>::FullWidthFieldType                     FullWidthFieldType;`
+
+    `typedef typename QTypeChooser<NumberOfFixedBits, NumberOfFractionalBits, IsSigned>::MultiplicationResultFullWidthFieldType MultiplicationResultFullWidthFieldType;`
+
+    `typedef typename QTypeChooser<NumberOfFixedBits, NumberOfFractionalBits, IsSigned>::DivisionResultFullWidthFieldType       DivisionResultFullWidthFieldType;`
+
+As you can see from the code snippet above, it does this via a template class whose purpose is to choose the optimal types, `QTypeChooser`.
 
 `template<unsigned NumFixedBits, unsigned NumFractionalBits, bool IsSigned>`
 
@@ -50,7 +73,7 @@ Tinymind uses compile-time type selection to choose the minimally-sized types fo
 
 `};`
 
-`QTypeChooser` adds the number of fixed bits and number of fractional bits and passes that value, along with the signed flag, to `FullWidthFieldTypeChooser`. At bottom, everyone uses the class `FullWidthFieldTypeChooser` for selecting types. FullWidthFieldTypeChooser analyzes the template parameters for number of fixed bits, number of fractional bits, as well as the sign bit at compile time and make the type selection.
+`QTypeChooser` adds the number of fixed bits and number of fractional bits and passes that value, along with the signed flag, to `FullWidthFieldTypeChooser`. At bottom, everyone uses the class `FullWidthFieldTypeChooser` for selecting types. FullWidthFieldTypeChooser analyzes the template parameters for number of fixed bits + number of fractional bits as well as the sign bit at compile time and make the type selection.
 
 `template<unsigned NumBits, bool IsSigned>`
 
@@ -206,3 +229,29 @@ Tinymind uses compile-time type selection to choose the minimally-sized types fo
     `typedef typename FullWidthType<Result, IsSigned>::FullWidthValueType      FullWidthValueType;`
 
 `};`
+
+The representation of the Q-Format value is stored within QValue as a union.
+
+`union`
+
+`{`
+
+    `struct`
+
+    `{`
+
+        `FractionalPartFieldType mFractionalPart : NumberOfFractionalBits;`
+
+        `FixedPartFieldType mFixedPart : NumberOfFixedBits;`
+
+    `};`
+
+    `FullWidthFieldType mValue;`
+
+`};`
+
+Let's look at an example. From the unit test ([qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp)):
+
+`typedef tinymind::QValue<8, 8, false, tinymind::RoundUpPolicy> UnsignedQ8_8Type;`
+
+This defines a Q-Format type which uses 8 bits to represent the fixed portion as well as 8 bits to represent the fractional portion. We have chosen unsigned via the template parameter `false`. The rounding policy is overridden from the default of `TruncatePolicy` to `RoundUpPolicy`. By inspecting the QTypeChooser code you can see that we will choose a uint16_t for both fixed part as well as fractional part of the Q-Format value.
