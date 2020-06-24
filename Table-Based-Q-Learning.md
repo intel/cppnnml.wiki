@@ -1,2 +1,2 @@
 # Q-Learning
-[Q-Learning](https://en.wikipedia.org/wiki/Q-learning) is a model-free [reinforcement learning](https://en.wikipedia.org/wiki/Reinforcement_learning) (RL) algorithm to learn a policy telling an agent what action to take under what circumstances.
+[Reinforcement learning] (https://en.wikipedia.org/wiki/Reinforcement_learning) (RL) is a branch of machine learning and aims at solving a particular kind of problem where decision making is sequential, and the goal is long-term, such as game playing, robotics, resource management, or logistics. [Q-Learning](https://en.wikipedia.org/wiki/Q-learning) is a model-free RL algorithm to learn a policy telling an agent what action to take under what circumstances. 
