@@ -4,3 +4,4 @@ Tinymind features a table-based Q-Learner to realize [Q-Learning](https://en.wik
 Note that "**Q**" of Q-Learner denotes "**Q**uality" of action taken on a state. 
 
 # Tinymind Q-Learner Class Diagram
+![Q-learner](https://github.com/intel/cppnnml/blob/master/uml/qlearn/qlearn_class.png)
