@@ -3,20 +3,17 @@
 # Tinymind QValue
 Tinymind contains a C++ template library for defining and using Q format values. The template class is called QValue. The template declaration is here:
 
-`template<`
-
-`unsigned NumFixedBits,`
-
-`unsigned NumFractionalBits,`
-
-`bool QValueIsSigned,`
-
-`template<typename, unsigned> class QValueRoundingPolicy = TruncatePolicy>`
-
-`struct QValue`
-`{`
-`...`
-
+```
+template<
+        unsigned NumFixedBits,
+        unsigned NumFractionalBits,
+        bool QValueIsSigned,
+        template<typename, unsigned> class QValueRoundingPolicy = TruncatePolicy
+        >
+struct QValue
+{
+...
+```
 **NumFixedBits** - Number of bits for the integer portion of the fixed-point value.
 
 **NumFractionalBits** - Number of bits for the fractional portion of the fixed-point value.
