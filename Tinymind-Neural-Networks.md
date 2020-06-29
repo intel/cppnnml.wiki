@@ -2,39 +2,25 @@
 Neural networks within tinymind are implemented using C++ templates and cusomtized via template parameters, both types as well as policy classes. Since the code is implemented using C++ templates, this allows us to instantiate neural networks within a very small code and data footprint. You only compile what you need and do not have to lug around a huge runtime library which contains a bunch of code you may never use. You can define a very specific set of neural network(s) for a very specific set of type(s) and that's all you pay for.
 ## Neural Network Template Parameters
 
-```template<```
-`typename ValueType,`
-
-`size_t NumberOfInputs,`
-
-`size_t NumberOfHiddenLayers,`
-
-`size_t NumberOfNeuronsInHiddenLayers,`
-
-`size_t NumberOfOutputs,`
-
-`typename TransferFunctionsPolicy,`
-
-`bool IsTrainable = true,`
-
-`size_t BatchSize = 1,`
-
-`bool HasRecurrentLayer = false,`
-
-`hiddenLayerConfiguration_e HiddenLayerConfig = NonRecurrentHiddenLayerConfig,`
-
-`size_t RecurrentConnectionDepth = 0,`
-
-`outputLayerConfiguration_e OutputLayerConfiguration = FeedForwardOutputLayerConfiguration`
-
-`>`
-
-`class MultilayerPerceptron`
-
-`{`
-
-`...`
-
+```
+template<
+        typename ValueType,
+        size_t NumberOfInputs,
+        size_t NumberOfHiddenLayers,
+        size_t NumberOfNeuronsInHiddenLayers,
+        size_t NumberOfOutputs,
+        typename TransferFunctionsPolicy,
+        bool IsTrainable = true,
+        size_t BatchSize = 1,
+        bool HasRecurrentLayer = false,
+        hiddenLayerConfiguration_e HiddenLayerConfig = NonRecurrentHiddenLayerConfig,
+        size_t RecurrentConnectionDepth = 0,
+        outputLayerConfiguration_e OutputLayerConfiguration = FeedForwardOutputLayerConfiguration
+        >
+class MultilayerPerceptron
+{
+...
+```
 **ValueType** - The underlying value type used by the neural network. It could be: int, float, or some other user-defined type like a QValue type. Any type will work as long as it supports the required operators.
 
 **NumberOfInputs** - Number of input neurons in the neural network.
