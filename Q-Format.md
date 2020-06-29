@@ -26,227 +26,139 @@ QValue uses several classes within qformat.hpp to accomplish its goals. The rela
 ![QValue Class Diagram](https://github.com/intel/cppnnml/blob/master/uml/qformat/qformat_class.png)
 # Compile-Time Type Selection
 QValue uses compile-time type selection to choose the minimally-sized types for: Fixed part, fractional part, as well as the whole value representation (fixed + fractional).
-
-`template<unsigned NumFixedBits, unsigned NumFractionalBits, bool QValueIsSigned, template<typename, unsigned> class QValueRoundingPolicy = 
-TruncatePolicy>`
-
-`struct QValue`
-
-`{`
-
-    ...
-
-    `typedef typename QTypeChooser<NumberOfFixedBits, NumberOfFractionalBits, IsSigned>::FullWidthValueType                     FullWidthValueType;`
-
-    `typedef typename QTypeChooser<NumberOfFixedBits, NumberOfFractionalBits, IsSigned>::FixedPartFieldType                     FixedPartFieldType;`
-
-    `typedef typename QTypeChooser<NumberOfFixedBits, NumberOfFractionalBits, IsSigned>::FractionalPartFieldType                FractionalPartFieldType;`
-
-    `typedef typename QTypeChooser<NumberOfFixedBits, NumberOfFractionalBits, IsSigned>::FullWidthFieldType                     FullWidthFieldType;`
-
-    `typedef typename QTypeChooser<NumberOfFixedBits, NumberOfFractionalBits, IsSigned>::MultiplicationResultFullWidthFieldType MultiplicationResultFullWidthFieldType;`
-
-    `typedef typename QTypeChooser<NumberOfFixedBits, NumberOfFractionalBits, IsSigned>::DivisionResultFullWidthFieldType       DivisionResultFullWidthFieldType;`
-
+```
+template<
+        unsigned NumFixedBits,
+        unsigned NumFractionalBits,
+        bool QValueIsSigned,
+        template<typename, unsigned> class QValueRoundingPolicy = TruncatePolicy
+        >
+struct QValue
+{
+...
+    typedef typename QTypeChooser<NumberOfFixedBits, NumberOfFractionalBits, IsSigned>::FullWidthValueType                     FullWidthValueType;
+    typedef typename QTypeChooser<NumberOfFixedBits, NumberOfFractionalBits, IsSigned>::FixedPartFieldType                     FixedPartFieldType;
+    typedef typename QTypeChooser<NumberOfFixedBits, NumberOfFractionalBits, IsSigned>::FractionalPartFieldType                FractionalPartFieldType;
+    typedef typename QTypeChooser<NumberOfFixedBits, NumberOfFractionalBits, IsSigned>::FullWidthFieldType                     FullWidthFieldType;
+    typedef typename QTypeChooser<NumberOfFixedBits, NumberOfFractionalBits, IsSigned>::MultiplicationResultFullWidthFieldType MultiplicationResultFullWidthFieldType;
+    typedef typename QTypeChooser<NumberOfFixedBits, NumberOfFractionalBits, IsSigned>::DivisionResultFullWidthFieldType       DivisionResultFullWidthFieldType;
+    typedef QValueRoundingPolicy<MultiplicationResultFullWidthFieldType, NumberOfFractionalBits>                               RoundingPolicy;
+```
 As you can see from the code snippet above, it does this via a template class whose purpose is to choose the optimal types, `QTypeChooser`.
 
-`template<unsigned NumFixedBits, unsigned NumFractionalBits, bool IsSigned>`
-
-`struct QTypeChooser`
-
-`{`
-
-    `typedef typename FullWidthFieldTypeChooser<NumFixedBits + NumFractionalBits, IsSigned>::FixedPartFieldType                                         FixedPartFieldType;`
-
-    `typedef typename FullWidthFieldTypeChooser<NumFixedBits + NumFractionalBits, IsSigned>::FractionalPartFieldType                                    FractionalPartFieldType;`
-
-    `typedef typename FullWidthFieldTypeChooser<NumFixedBits + NumFractionalBits, IsSigned>::FullWidthFieldType                                         FullWidthFieldType;`
-
-    `typedef typename FullWidthFieldTypeChooser<NumFixedBits + NumFractionalBits, IsSigned>::FullWidthValueType                                         FullWidthValueType;`
-
-    `typedef typename MultiplicationResultFullWidthFieldTypeChooser<NumFixedBits + NumFractionalBits, IsSigned>::MultiplicationResultFullWidthFieldType MultiplicationResultFullWidthFieldType;`
-
-    `typedef typename DivisionResultFullWidthFieldTypeChooser<NumFixedBits + NumFractionalBits, IsSigned>::DivisionResultFullWidthFieldType             DivisionResultFullWidthFieldType;`
-
-`};`
-
+```
+template<unsigned NumFixedBits, unsigned NumFractionalBits, bool IsSigned>
+struct QTypeChooser
+{
+    typedef typename FullWidthFieldTypeChooser<NumFixedBits + NumFractionalBits, IsSigned>::FixedPartFieldType                                         FixedPartFieldType;
+    typedef typename FullWidthFieldTypeChooser<NumFixedBits + NumFractionalBits, IsSigned>::FractionalPartFieldType                                    FractionalPartFieldType;
+    typedef typename FullWidthFieldTypeChooser<NumFixedBits + NumFractionalBits, IsSigned>::FullWidthFieldType                                         FullWidthFieldType;
+    typedef typename FullWidthFieldTypeChooser<NumFixedBits + NumFractionalBits, IsSigned>::FullWidthValueType                                         FullWidthValueType;
+    typedef typename MultiplicationResultFullWidthFieldTypeChooser<NumFixedBits + NumFractionalBits, IsSigned>::MultiplicationResultFullWidthFieldType MultiplicationResultFullWidthFieldType;
+    typedef typename DivisionResultFullWidthFieldTypeChooser<NumFixedBits + NumFractionalBits, IsSigned>::DivisionResultFullWidthFieldType             DivisionResultFullWidthFieldType;
+    };
+```
 `QTypeChooser` adds the number of fixed bits and number of fractional bits and passes that value, along with the signed flag, to `FullWidthFieldTypeChooser`. At bottom, everyone uses the class `FullWidthFieldTypeChooser` for selecting types. FullWidthFieldTypeChooser analyzes the template parameters for number of fixed bits + number of fractional bits as well as the sign bit at compile time and make the type selection.
-
-`template<unsigned NumBits, bool IsSigned>`
-
-`struct FullWidthType`
-
-`{};`
-
-`template<>`
-
-`struct FullWidthType<8, false>`
-
-`{`
-
-    `typedef uint8_t FractionalPartFieldType;`
-
-    `typedef uint8_t FixedPartFieldType;`
-
-    `typedef uint8_t FullWidthFieldType;`
-
-    `typedef uint8_t FullWidthValueType;`
-
-`};`
-
-`template<>`
-
-`struct FullWidthType<8, true>`
-
-`{`
-
-    `typedef uint8_t FractionalPartFieldType;`
-
-    `typedef int8_t  FixedPartFieldType;`
-
-    `typedef uint8_t FullWidthFieldType;`
-
-    `typedef int8_t  FullWidthValueType;`
-
-`};`
-
-`template<>`
-
-`struct FullWidthType<16, false>`
-
-`{`
-
-    `typedef uint16_t FractionalPartFieldType;`
-
-    `typedef uint16_t FixedPartFieldType;`
-
-    `typedef uint16_t FullWidthFieldType;`
-
-    `typedef uint16_t FullWidthValueType;`
-
-`};`
-
-`template<>`
-
-`struct FullWidthType<16, true>`
-
-`{`
-
-    `typedef uint16_t FractionalPartFieldType;`
-
-    `typedef int16_t  FixedPartFieldType;`
-
-    `typedef uint16_t FullWidthFieldType;`
-
-    `typedef int16_t  FullWidthValueType;`
-
-`};`
-
-`template<>`
-
-`struct FullWidthType<32, false>`
-
-`{`
-
-    `typedef uint32_t FractionalPartFieldType;`
-
-    `typedef uint32_t FixedPartFieldType;`
-
-    `typedef uint32_t FullWidthFieldType;`
-
-    `typedef uint32_t FullWidthValueType;`
-
-`};`
-
-`template<>`
-
-`struct FullWidthType<32, true>`
-
-`{`
-
-    `typedef uint32_t FractionalPartFieldType;`
-
-    `typedef int32_t  FixedPartFieldType;`
-
-    `typedef uint32_t FullWidthFieldType;`
-
-    `typedef int32_t  FullWidthValueType;`
-
-`};`
-
-`template<>`
-
-`struct FullWidthType<64, false>`
-
-`{`
-
-    `typedef uint64_t FractionalPartFieldType;`
-
-    `typedef uint64_t FixedPartFieldType;`
-
-
-    `typedef uint64_t FullWidthFieldType;`
-
-    `typedef uint64_t FullWidthValueType;`
-
-`};`
-
-`template<>`
-
-`struct FullWidthType<64, true>`
-
-`{`
-
-    `typedef uint64_t FractionalPartFieldType;`
-
-    `typedef int64_t  FixedPartFieldType;`
-
-    `typedef uint64_t FullWidthFieldType;`
-
-    `typedef int64_t  FullWidthValueType;`
-
-`};`
-
-`template<unsigned NumBits, bool IsSigned>`
-
-`struct FullWidthFieldTypeChooser`
-
-`{`
-
-    `static_assert(NumBits <= 64, "NumBits must be <= 64.");`
-
-    `static const unsigned Result = (NumBits <= 8) ? 8 : (NumBits <= 16) ? 16 : (NumBits <= 32) ? 32 : 64;`
-
-    `typedef typename FullWidthType<Result, IsSigned>::FractionalPartFieldType FractionalPartFieldType;`
-
-    `typedef typename FullWidthType<Result, IsSigned>::FixedPartFieldType      FixedPartFieldType;`
-
-    `typedef typename FullWidthType<Result, IsSigned>::FullWidthFieldType      FullWidthFieldType;`
-
-    `typedef typename FullWidthType<Result, IsSigned>::FullWidthValueType      FullWidthValueType;`
-
-`};`
-
+```
+template<unsigned NumBits, bool IsSigned>
+struct FullWidthType
+{};
+
+template<>
+struct FullWidthType<8, false>
+{
+    typedef uint8_t FractionalPartFieldType;
+    typedef uint8_t FixedPartFieldType;
+    typedef uint8_t FullWidthFieldType;
+    typedef uint8_t FullWidthValueType;
+};
+
+template<>
+struct FullWidthType<8, true>
+{
+    typedef uint8_t FractionalPartFieldType;
+    typedef int8_t  FixedPartFieldType;
+    typedef uint8_t FullWidthFieldType;
+    typedef int8_t  FullWidthValueType;
+};
+
+template<>
+struct FullWidthType<16, false>
+{
+    typedef uint16_t FractionalPartFieldType;
+    typedef uint16_t FixedPartFieldType;
+    typedef uint16_t FullWidthFieldType;
+    typedef uint16_t FullWidthValueType;
+};
+
+template<>
+struct FullWidthType<16, true>
+{
+    typedef uint16_t FractionalPartFieldType;
+    typedef int16_t  FixedPartFieldType;
+    typedef uint16_t FullWidthFieldType;
+    typedef int16_t  FullWidthValueType;
+};
+
+template<>
+struct FullWidthType<32, false>
+{
+    typedef uint32_t FractionalPartFieldType;
+    typedef uint32_t FixedPartFieldType;
+    typedef uint32_t FullWidthFieldType;
+    typedef uint32_t FullWidthValueType;
+};
+
+template<>
+struct FullWidthType<32, true>
+{
+    typedef uint32_t FractionalPartFieldType;
+    typedef int32_t  FixedPartFieldType;
+    typedef uint32_t FullWidthFieldType;
+    typedef int32_t  FullWidthValueType;
+};
+
+template<>
+struct FullWidthType<64, false>
+{
+    typedef uint64_t FractionalPartFieldType;
+    typedef uint64_t FixedPartFieldType;
+    typedef uint64_t FullWidthFieldType;
+    typedef uint64_t FullWidthValueType;
+};
+
+template<>
+struct FullWidthType<64, true>
+{
+    typedef uint64_t FractionalPartFieldType;
+    typedef int64_t  FixedPartFieldType;
+    typedef uint64_t FullWidthFieldType;
+    typedef int64_t  FullWidthValueType;
+};
+
+template<unsigned NumBits, bool IsSigned>
+struct FullWidthFieldTypeChooser
+{
+    static_assert(NumBits <= 64, "NumBits must be <= 64.");
+    static const unsigned Result = (NumBits <= 8) ? 8 : (NumBits <= 16) ? 16 : (NumBits <= 32) ? 32 : 64;
+    typedef typename FullWidthType<Result, IsSigned>::FractionalPartFieldType FractionalPartFieldType;
+    typedef typename FullWidthType<Result, IsSigned>::FixedPartFieldType      FixedPartFieldType;
+    typedef typename FullWidthType<Result, IsSigned>::FullWidthFieldType      FullWidthFieldType;
+    typedef typename FullWidthType<Result, IsSigned>::FullWidthValueType      FullWidthValueType;
+};
+```
 The representation of the Q-Format value is stored within QValue as a union.
-
-`union`
-
-`{`
-
-    `struct`
-
-    `{`
-
-        `FractionalPartFieldType mFractionalPart : NumberOfFractionalBits;`
-
-        `FixedPartFieldType mFixedPart : NumberOfFixedBits;`
-
-    `};`
-
-    `FullWidthFieldType mValue;`
-
-`};`
-
+```
+union
+{
+    struct
+    {
+        FractionalPartFieldType mFractionalPart : NumberOfFractionalBits;
+        FixedPartFieldType mFixedPart : NumberOfFixedBits;
+    };
+    FullWidthFieldType mValue;
+};
+```
 This allows us to operate upon Q-Format values as if they were regular integers. Most of the code within [qformat.hpp](https://github.com/intel/cppnnml/blob/master/cpp/qformat.hpp) is providing the operator overloads necessary to treat QValues as if they were regular integers.
 
 Let's look at an example. From the unit test ([qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp)):
@@ -270,25 +182,19 @@ QValues can be divided by each other as well as by integers just like normal POD
 QValues can be compared against other QValues as well as against integers. See test_case_comparators in [qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp).
 ## Conversion
 QValues can be assigned values after conversion from another QValue type. See test_case_conversion in [qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp). To support conversion, QValue defines a template method
-
-`template<typename OtherQValueType>`
-
-`void convertFromOtherQValueType(const OtherQValueType& other)`
-
-`{`
-
-    `typedef typename ShiftPolicy<`
-                                `typename OtherQValueType::FractionalPartFieldType,`
-                                `FractionalPartFieldType,`
-                                `OtherQValueType::NumberOfFractionalBits,`
-                                `NumberOfFractionalBits>::ShiftPolicyType ShiftPolicyType;`
-
-    `mFixedPart = static_cast<FixedPartFieldType>(other.getFixedPart());`
-
-    `mFractionalPart = ShiftPolicyType::shift(other.getFractionalPart());`
-
-`}`
-
+```
+template<typename OtherQValueType>
+void convertFromOtherQValueType(const OtherQValueType& other)
+{
+    typedef typename ShiftPolicy<
+                                typename OtherQValueType::FractionalPartFieldType,
+                                FractionalPartFieldType,
+                                OtherQValueType::NumberOfFractionalBits,
+                                NumberOfFractionalBits>::ShiftPolicyType ShiftPolicyType;
+    mFixedPart = static_cast<FixedPartFieldType>(other.getFixedPart());
+    mFractionalPart = ShiftPolicyType::shift(other.getFractionalPart());
+}
+```
 This method makes use of compile-time type selection to choose the appropriate shift policy to apply when converting from some other QValue type to the QValue type being assigned.
 
 # Conclusion
