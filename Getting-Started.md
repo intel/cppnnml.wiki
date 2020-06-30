@@ -3,8 +3,6 @@ Tinymind has been compiled to run both on PCs, running either Linux or Windows, 
 
 Here I will be taking a minimalist approach. I will be documenting how to build each unit test project on the command line under Linux. If you want something fancier like CMake, VSCode, Visual Studio, etc. then you should be able to use this simple example as a guide for how to set up your build system of choice.
 
-One downside of this minimalist approach is that there will be files created within your repository path which will show up when using git. You don't want to add any of this to the repo. So, if you want to avoid the hassle of deleting the created files, simply run the same command line below from a different folder and adjust the path to the source file(s) accordingly.
-
 For this post I was using g++ (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0.
 
 # Include paths
@@ -13,10 +11,12 @@ To build the unit tests, you'll need to add the cpp folder within the directory 
 # Preprocessor
 Depending upon the unit test you're building, you will need to ensure certain preprocessor symbols are defined.
 ## Q-Format
-The [Q-Format](https://github.com/intel/cppnnml/wiki/Q-Format) unit test needs the preprocessor symbol, `ENABLE_OSTREAMS`, defined. This is due to the [Boost C++ Libraries](https://www.boost.org/) unit test library. It needs to be able to out expected and actual values during unit tests. Starting at the repo base directory, navigate to unit_test\qformat and issue the following command to compile the unit test:
-
-`g++ -o qformat_unit_test qformat_unit_test.cpp -DENABLE_OSTREAMS -I../../cpp -I~/code/boost_1_73_0`
-
+The [Q-Format](https://github.com/intel/cppnnml/wiki/Q-Format) unit test needs the preprocessor symbol, `ENABLE_OSTREAMS`, defined. This is due to the [Boost C++ Libraries](https://www.boost.org/) unit test library. It needs to be able to out expected and actual values during unit tests. Starting at the repo base directory, navigate to unit_test/qformat and issue the following command to compile the unit test:
+```
+mkdir -p ~/qformat
+g++ -o ~/qformat/qformat_unit_test qformat_unit_test.cpp -DENABLE_OSTREAMS -I../../cpp -I~/code/boost_1_73_0
+~/qformat/./qformat_unit_test
+```
 You can see that I have installed the Boost C++ libraries version 1.73.0 at ~/code. If you have the libraries installed 
 elsewhere you will need to specify that path. If you have them installed under /usr/include/boost, you can leave this include path off of the command line altogether.
 
@@ -28,10 +28,12 @@ Running 10 test cases...
 ```
 
 ## Q-Learning
-The Q-Learning unit test also needs the preprocessor symbol, `ENABLE_OSTREAMS`, defined. Since the unit tests uses [Q-Format](https://github.com/intel/cppnnml/wiki/Q-Format) types, we need to define the stream operator for the unit test builds. Starting at the repo base directory, navigate to unit_test\qlearn and issue the following command to compile the unit test:
-
-`g++ -o qlearn_unit_test qlearn_unit_test.cpp -DENABLE_OSTREAMS -I../../cpp -I~/code/boost_1_73_0`
-
+The Q-Learning unit test also needs the preprocessor symbol, `ENABLE_OSTREAMS`, defined. Since the unit tests uses [Q-Format](https://github.com/intel/cppnnml/wiki/Q-Format) types, we need to define the stream operator for the unit test builds. Starting at the repo base directory, navigate to unit_test/qlearn and issue the following command to compile the unit test:
+```
+mkdir -p ~/qlearn
+g++ -o qlearn_unit_test qlearn_unit_test.cpp -DENABLE_OSTREAMS -I../../cpp -I~/code/boost_1_73_0
+~/qlearn/./qlearn_unit_test
+```
 Again, you can see that I have installed the Boost C++ libraries version 1.73.0 at ~/code. If you have the libraries installed elsewhere you will need to specify that path. If you have them install under /usr/include/boost, you can leave this include path off of the command line altogether.
 
 If everything is configured correctly, you should see:
@@ -45,7 +47,9 @@ The neural network unit test is a bit more complicated. We unit test every suppo
 The command line to compile the neural network unit test is a bit longer than either Q-Format or Q-Learing:
 
 ```
-g++ -o nn_unit_test nn_unit_test.cpp ../../cpp/lookupTables.cpp -DENABLE_OSTREAMS -DTINYMIND_USE_SIGMOID_8_8 -DTINYMIND_USE_SIGMOID_16_16 -DTINYMIND_USE_LOG_16_16 -DTINYMIND_USE_TANH_8_8 -DTINYMIND_USE_TANH_8_24 -DTINYMIND_USE_TANH_16_16 -DTINYMIND_USE_EXP_16_16 -I../../cpp -I../../apps/include -I~/code/boost_1_73_0
+mkdir -p ~/nn
+g++ -o ~/nn/nn_unit_test nn_unit_test.cpp ../../cpp/lookupTables.cpp -DENABLE_OSTREAMS -DTINYMIND_USE_SIGMOID_8_8 -DTINYMIND_USE_SIGMOID_16_16 -DTINYMIND_USE_LOG_16_16 -DTINYMIND_USE_TANH_8_8 -DTINYMIND_USE_TANH_8_24 -DTINYMIND_USE_TANH_16_16 -DTINYMIND_USE_EXP_16_16 -I../../cpp -I../../apps/include -I~/code/boost_1_73_0
+~/nn/./nn_unit_test
 ```
 
 Most of the preprocessor symbols in the command line are related to the generation of LUTs. Let's look at one of them:
