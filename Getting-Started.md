@@ -82,3 +82,41 @@ If everything is configured correctly, you should see this output after running 
 Running 37 test cases...
 *** No errors detected
 ```
+If you cd into the directory from where we ran the unit tests you will see something like this:
+```
+nn_fixed_16_16_5_and.bin                 nn_fixed_8_24_xor_weights.txt          nn_fixed_no_train_float_weights_and.txt
+nn_fixed_16_16_5_and.txt                 nn_fixed_8_8_relu_xor_no_train.txt     nn_fixed_no_train_float_weights_xor.txt
+nn_fixed_16_16_5_and_weights.txt         nn_fixed_and.bin                       nn_fixed_no_train_nor.txt
+nn_fixed_16_16_5_or.bin                  nn_fixed_and.txt                       nn_fixed_no_train_or.txt
+nn_fixed_16_16_5_or.txt                  nn_fixed_and_weights.txt               nn_fixed_no_train_xor.txt
+nn_fixed_16_16_5_or_weights.txt          nn_fixed_batch_2_8_24_and.bin          nn_fixed_or.bin
+nn_fixed_16_16_5_xor.bin                 nn_fixed_batch_2_8_24_and.txt          nn_fixed_or.txt
+nn_fixed_16_16_5_xor.txt                 nn_fixed_batch_2_8_24_and_weights.txt  nn_fixed_or_weights.txt
+nn_fixed_16_16_5_xor_weights.txt         nn_fixed_batch_2_8_24_or.bin           nn_fixed_relu_xor_no_train.txt
+nn_fixed_2_hidden_relu_xor_no_train.txt  nn_fixed_batch_2_8_24_or.txt           nn_fixed_sigmoid_xor.bin
+nn_fixed_5_and.bin                       nn_fixed_batch_2_8_24_or_weights.txt   nn_fixed_sigmoid_xor.txt
+nn_fixed_5_and.txt                       nn_fixed_batch_2_8_24_xor.bin          nn_fixed_sigmoid_xor_weights.txt
+nn_fixed_5_and_weights.txt               nn_fixed_batch_2_8_24_xor.txt          nn_fixed_xor.bin
+nn_fixed_5_or.bin                        nn_fixed_batch_2_8_24_xor_weights.txt  nn_fixed_xor.txt
+nn_fixed_5_or.txt                        nn_fixed_batch_4_8_24_and.bin          nn_fixed_xor_weights.txt
+nn_fixed_5_or_weights.txt                nn_fixed_batch_4_8_24_and.txt          nn_float_2_hidden_relu_xor.txt
+nn_fixed_5_xor.bin                       nn_fixed_batch_4_8_24_and_weights.txt  nn_float_2_hidden_relu_xor_weights.txt
+nn_fixed_5_xor.txt                       nn_fixed_batch_4_8_24_or.bin           nn_float_and.txt
+nn_fixed_5_xor_weights.txt               nn_fixed_batch_4_8_24_or.txt           nn_float_and_weights.txt
+nn_fixed_8_24_and.bin                    nn_fixed_batch_4_8_24_or_weights.txt   nn_float_elman.txt
+nn_fixed_8_24_and.txt                    nn_fixed_batch_4_8_24_xor.bin          nn_float_or.txt
+nn_fixed_8_24_and_weights.txt            nn_fixed_batch_4_8_24_xor.txt          nn_float_or_weights.txt
+nn_fixed_8_24_or.bin                     nn_fixed_batch_4_8_24_xor_weights.txt  nn_float_relu_xor.txt
+nn_fixed_8_24_or.txt                     nn_fixed_elman.txt                     nn_float_relu_xor_weights.txt
+nn_fixed_8_24_or_weights.txt             nn_fixed_nor.bin                       nn_float_xor.txt
+nn_fixed_8_24_relu_xor_no_train.txt      nn_fixed_nor.txt                       nn_float_xor_weights.txt
+nn_fixed_8_24_xor.bin                    nn_fixed_nor_weights.txt               nn_unit_test
+nn_fixed_8_24_xor.txt                    nn_fixed_no_train_and.txt
+```
+The neural network unit tests output the results of neural network training and testing so that you can view the results graphically. A python script is provided to plot these neural network unit test results files at cppnnml/unit_test/nn/nn_plot.py.
+### Plotting results
+The following plots were made using Python 2 and matplotlib. We can look at one plot as an example. The following plot was made by issuing:
+```
+python nn_plot.py ~/nn/nn_fixed_8_24_and.txt
+```
+As you can see, there is only 1 argument which needs to be provided to the python script, the data file path.
