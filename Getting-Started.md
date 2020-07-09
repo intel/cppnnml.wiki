@@ -115,7 +115,7 @@ nn_fixed_8_24_xor.txt                    nn_fixed_no_train_and.txt
 ```
 The neural network unit tests output the results of neural network training and testing so that you can view the results graphically. A python script is provided to plot these neural network unit test results files at cppnnml/unit_test/nn/nn_plot.py.
 ### Plotting results
-The following plots were made using Python 2 and matplotlib. We can look at one plot as an example. The following plot was made by issuing:
+To plot the neural network results you will need either Python 2 or 3 as well as matplotlib. We can look at one plot as an example. The following plot was made by issuing:
 ```
 python nn_plot.py ~/nn/nn_fixed_8_24_and.txt
 ```
