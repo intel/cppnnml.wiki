@@ -218,8 +218,36 @@ BOOST_AUTO_TEST_CASE(test_case_addition)
     uQ3 = uQ1 + uQ2;
     BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x102) == uQ3.getValue());
 ```
+QValues can be added to each other as well as to integer constants.
 ## Subtraction
-We can subtract QValues form other QValues of the same type as well as subtract integers from QValues. See test_case_subtraction in [qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp).
+Subtraction is a similar story. We can subtract QValues form other QValues of the same type as well as subtract integers from QValues. See test_case_subtraction in [qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp).
+```
+BOOST_AUTO_TEST_CASE(test_case_subtraction)
+{
+    UnsignedQ8_8Type uQ0(1, 1);
+    UnsignedQ8_8Type uQ1(0, 1);
+    UnsignedQ8_8Type uQ2(0, 0xFF);
+    UnsignedQ8_8Type uQ3;
+...
+    uQ3 = uQ0 - uQ1;
+    BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x100) == uQ3.getValue());
+
+    uQ3 = uQ3 - uQ2;
+    BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x1) == uQ3.getValue());
+
+    uQ0 -= 0;
+    BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x101) == uQ0.getValue());
+
+    uQ0 -= uQ1;
+    BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x100) == uQ0.getValue());
+
+    uQ0 -= 1;
+    BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0xFF) == uQ0.getValue());
+
+    uQ0 -= uQ2;
+    BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0) == uQ0.getValue());
+...
+```
 ## Pre/Post Increment and Decrement
 Both pre and post increment and decrement are supported for both signed as well as unsigned Q-Format types. See test_case_increment_decrement in [qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp).
 ## Multiplication
