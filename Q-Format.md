@@ -1,5 +1,5 @@
 # Introduction
-[Q-Format](https://en.wikipedia.org/wiki/Q_(number_format)) is a binary, fixed-point number format. Tinymind contains a template library which allows us to specify the number of integer as well as the number of fractional bits as template parameters. Q-Format can be used in lieu of floating point numbers when fixed-point precision is adequate (or when we don't have an FPU at all!).
+[Q-Format](https://en.wikipedia.org/wiki/Q_(number_format)) is a binary, fixed-point number format. Tinymind contains a template library which allows us to specify the number of integer as well as the number of fractional bits as template parameters. Q-Format can be used in lieu of floating point numbers when fixed-point precision is adequate (or when we don't have an FPU at all!). See [Q-Format](https://en.wikipedia.org/wiki/Q_(number_format)) for a deep dive.
 # Tinymind QValue
 Tinymind contains a C++ template library for defining and using Q format values. The template class is called QValue. The template declaration is here:
 
@@ -250,12 +250,92 @@ BOOST_AUTO_TEST_CASE(test_case_subtraction)
 ```
 ## Pre/Post Increment and Decrement
 Both pre and post increment and decrement are supported for both signed as well as unsigned Q-Format types. See test_case_increment_decrement in [qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp).
+```
+BOOST_AUTO_TEST_CASE(test_case_increment_decrement)
+{
+    UnsignedQ8_8Type uQ0(0, 0);
+    UnsignedQ8_8Type uQ2(-1, 0);
+...
+    --uQ0;
+    BOOST_TEST(uQ2.getValue() == uQ0.getValue());
+
+    ++uQ0;
+    BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0) == uQ0.getValue());
+
+    uQ0--;
+    BOOST_TEST(uQ2.getValue() == uQ0.getValue());
+
+    uQ0++;
+    BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0) == uQ0.getValue());
+```
 ## Multiplication
 QValues can be multiplied by each other as well as by integer values, just like normal PODs. See test_case_multiplication in [qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp).
+```
+BOOST_AUTO_TEST_CASE(test_case_multiplication)
+{
+    UnsignedQ8_8Type uQ0(1, 1);
+    UnsignedQ8_8Type uQ1(1, 0);
+    UnsignedQ8_8Type uQ2;
+...
+    uQ2 = uQ0 * uQ1;
+    BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x101) == uQ2.getValue());
+
+    uQ2 = uQ1 * 2;
+    BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x200) == uQ2.getValue());
+
+    uQ2 = uQ0 * 1;
+    BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x101) == uQ2.getValue());
+```
+Multiplication by other QValues of the same type, as well as by integer constants, is supported.
 ## Division
 QValues can be divided by each other as well as by integers just like normal PODs. See test_case_division in [qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp).
+```
+BOOST_AUTO_TEST_CASE(test_case_division)
+{
+    UnsignedQ8_8Type uQ0(1, 1);
+    UnsignedQ8_8Type uQ1(1, 0);
+    UnsignedQ8_8Type uQ2;
+    UnsignedQ8_8Type uQ3(2, 0);
+    UnsignedQ8_8Type uQ4(0, 0x80);
+...
+    uQ2 = uQ0 / uQ1;
+    BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x101) == uQ2.getValue());
+
+    uQ2 = uQ0 / 1;
+    BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x101) == uQ2.getValue());
+
+    uQ2 = uQ1 / 2;
+    BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x80) == uQ2.getValue());
+
+    uQ2 = uQ1 / uQ3;
+    BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x80) == uQ2.getValue());
+
+    uQ2 = uQ1 / uQ4;
+    BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x200) == uQ2.getValue());
+```
 ## Comparators
 QValues can be compared against other QValues as well as against integers. See test_case_comparators in [qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp).
+```
+BOOST_AUTO_TEST_CASE(test_case_comparators)
+{
+    UnsignedQ8_8Type uQ0(1, 1);
+    UnsignedQ8_8Type uQ1(1, 0);
+    UnsignedQ8_8Type uQ2(1, 0);
+...
+    int one = 1;
+    int negativeOne = -1;
+    int bigValue = 100;
+    int smallValue = -100;
+...
+    BOOST_TEST(uQ0 > uQ1);
+    BOOST_TEST(uQ1 < uQ0);
+    BOOST_TEST(uQ2 <= uQ1);
+    BOOST_TEST(uQ2 >= uQ1);
+    BOOST_TEST((uQ2 <= one));
+    BOOST_TEST((uQ2 <= bigValue));
+    BOOST_TEST((uQ2 < bigValue));
+```
+Comparison against other QValues as well as integer constants is supported.
 ## Conversion
 QValues can be assigned values after conversion from another QValue type. See test_case_conversion in [qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp). To support conversion, QValue defines a template method
 ```
@@ -272,6 +352,30 @@ void convertFromOtherQValueType(const OtherQValueType& other)
 }
 ```
 This method makes use of compile-time type selection to choose the appropriate shift policy to apply when converting from some other QValue type to the QValue type being assigned.
+```
+BOOST_AUTO_TEST_CASE(test_case_conversion)
+{
+    SignedQ8_8Type Q0;
+    SignedQ8_24Type Q1(1, 0);
+    SignedQ8_24Type Q2(1, (1 << 23));
+    SignedQ16_16Type Q3(1, (1 << 15));
+    SignedQ16_16Type Q4(-1, (1 << 15));
+    SignedQ24_8Type Q5(1, (1 << 7));
+    SignedQ24_8Type Q6(-1, (1 << 7));
+    UnSignedQ24_8Type UQ0(1, (1 << 7));
 
+    BOOST_TEST(Q0.getValue() == 0x0);
+    Q0.convertFromOtherQValueType(Q1);
+    BOOST_TEST(Q0.getValue() == 0x100);
+
+    Q0.convertFromOtherQValueType(Q2);
+    BOOST_TEST(Q0.getValue() == 0x180);
+
+    Q0.convertFromOtherQValueType(Q3);
+    BOOST_TEST(Q0.getValue() == 0x180);
+
+    Q0.convertFromOtherQValueType(Q4);
+    BOOST_TEST(Q0.getValue() == static_cast<typename SignedQ8_8Type::FullWidthValueType>(0xFF80));
+```
 # Conclusion
 QValues represent Q-Format numbers for systems which either do not have floating point or for scenarios where a fixed point resolution is sufficient. QValues can be treated as normal PODs. Addition, subtraction, division, and multiplication can all be performed upon QValues as if they were plain old integers.
