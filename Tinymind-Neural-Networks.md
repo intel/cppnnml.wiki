@@ -47,12 +47,12 @@ class MultilayerPerceptron
 
 ## Neural Network Class Diagram
 The parent class for all tinymind neural networks is MultilayerPerceptron. This class is configured via the template parameters to have the desired behavior. Some instances of the template parameters are instantiated within the class, while others are simple used by the class via static function calls. A simple class diagram of MultilayerPerceptron and its relationship to others is presented below.
-![Neural Network Class Diagram](https://github.com/intel/cppnnml/blob/master/uml/nn/nn_class.png)
+[[images/nn_class.png]]
 
 ## Neural Network System Sequence Diagrams
 ### Initialization
 When the neural network is initialized, it has to configure itself by calling upon its TransferFunctionsPolicy. From its TransferFunctionsPolicy it gets initial weight values, initial learning rate, etc.
-![Neural Network Initialization](https://github.com/intel/cppnnml/blob/master/uml/nn/nn_ssd_init.png)
+[[imagesnn_ssd_init.png]]
 Tinymind does not assume anything about the environment within which the neural network is instantiated. This is why it relies upon the presence of a policy class, TransferFunctionsPolicy. This makes the code more portable in that is does assume the presence of random number generation hardware. It also does not initialize the network itself. It relies upon the policy class to handle that in any way it desires.
 ### Training
 The simple training flow thru a feed-forward neural network is documented here.
