@@ -191,6 +191,33 @@ This defines a Q-Format type which uses 8 bits to represent the fixed portion as
 From the unit test ([qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp)) we can study how QValues are used. Since we should be supporting all common mathematical operators, we can treat them as if they are normal PODs (plain-old data).
 ## Addition
 We can add both other QValues of the same type as well as integers which have the same underlying representation of the full value. See test_case_addition in [qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp).
+
+```
+BOOST_AUTO_TEST_CASE(test_case_addition)
+{
+    UnsignedQ8_8Type uQ0(0, 0);
+    UnsignedQ8_8Type uQ1(0, 1);
+    UnsignedQ8_8Type uQ2(1, 1);
+    UnsignedQ8_8Type uQ3;
+...
+    uQ0 += 0;
+    BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0) == uQ0.getValue());
+
+    uQ0 += uQ0;
+    BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0) == uQ0.getValue());
+
+    uQ0 += uQ1;
+    BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(1) == uQ0.getValue());
+
+    uQ0 += 1;
+    BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(2) == uQ0.getValue());
+
+    uQ0 += uQ2;
+    BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x103) == uQ0.getValue());
+
+    uQ3 = uQ1 + uQ2;
+    BOOST_TEST(static_cast<UnsignedQ8_8Type::FullWidthValueType>(0x102) == uQ3.getValue());
+```
 ## Subtraction
 We can subtract QValues form other QValues of the same type as well as subtract integers from QValues. See test_case_subtraction in [qformat_unit_test.cpp](https://github.com/intel/cppnnml/blob/master/unit_test/qformat/qformat_unit_test.cpp).
 ## Pre/Post Increment and Decrement
