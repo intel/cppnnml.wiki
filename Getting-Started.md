@@ -119,4 +119,14 @@ The following plots were made using Python 2 and matplotlib. We can look at one 
 ```
 python nn_plot.py ~/nn/nn_fixed_8_24_and.txt
 ```
-As you can see, there is only 1 argument which needs to be provided to the python script, the data file path.
+As you can see, there is only 1 argument which needs to be provided to the python script, the data file path. The python script parses the output file, which contains the neural network's input and hidden layer neuron weights, expected output, actual output, as well as prediction error. Each weight has the following format:
+```
+[Layer][SourceNeuron][DestinationNeuron]Weight
+or
+[Layer]BiasWeight
+```
+So, Input00Weight refers to the connection weight between the 0th neuron in the input layer and the 0th neuron in the hidden layer.
+
+[[images/fixed_8_24_and.png]]
+
+In the figure above, you can see the neural network weights converge as the prediction error is dropping (bottom-right graph). 
