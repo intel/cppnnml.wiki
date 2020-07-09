@@ -44,7 +44,7 @@ BOOST_TEST(static_cast<SignedQ8_24Type::FullWidthValueType>(0x0) == Q8.getValue(
 ```
 # Tinymind QValue Class Diagram
 QValue uses several classes within qformat.hpp to accomplish its goals. The relationship between the classes is presented here.
-![QValue Class Diagram](https://github.com/intel/cppnnml/blob/master/uml/qformat/qformat_class.png)
+[[images/qformat_class.png]]
 # Compile-Time Type Selection
 QValue uses compile-time type selection to choose the minimally-sized types for: Fixed part, fractional part, as well as the whole value representation (fixed + fractional).
 ```
