@@ -6,9 +6,9 @@ Note that "**Q**" of Q-Learner denotes "**Q**uality" of action taken on a state.
 # Tinymind Q-Learner Class Diagram
 The QLearner class is defined in qlearn.hpp, which contains all components (e.g. environment, Q-table, reward policy) necessary for Q-learning process. The following diagram displays the relation of the defined classes to form a Q-Learner. 
 
-![Q-learner](https://github.com/intel/cppnnml/blob/master/uml/qlearn/qlearn_class.png)
+[[images/qlearn_class.png]]
 
 # Q-Learner System Sequence Diagram
 The following diagram shows how Q-Learner works with an example decision making program called _BandSelectionProgram_, which is a program to make a decision to arbitrate multiple types of bands (= system resources). 
 
-![Sequence](https://github.com/intel/cppnnml/blob/master/uml/qlearn/qlearn_seq.png)
+[[images/qlearn_seq.png]]
