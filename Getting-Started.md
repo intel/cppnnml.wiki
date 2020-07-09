@@ -119,7 +119,10 @@ The following plots were made using Python 2 and matplotlib. We can look at one 
 ```
 python nn_plot.py ~/nn/nn_fixed_8_24_and.txt
 ```
-As you can see, there is only 1 argument which needs to be provided to the python script, the data file path. The python script parses the output file, which contains the neural network's neuron weights, expected output, actual output, as well as prediction error.
+As you can see, there is only 1 argument which needs to be provided to the python script, the data file path. The python script parses the output file, which contains the neural network's neuron weights, expected output, actual output, as well as prediction error. Each weight has the following format:
+```
+[SourceNeuron][DestinationNeuron]
+```
 
 [[images/fixed_8_24_and.png]]
 
