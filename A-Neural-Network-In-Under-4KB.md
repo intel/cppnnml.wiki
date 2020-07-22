@@ -42,7 +42,12 @@ NUMBER_OF_OUTPUTS,
 TransferFunctionsType> NeuralNetworkType;
 ```
 The TransferFunctionsType specifies the ValueType (our Q-format type), the random number generator for the neural network, the activation policy for Input->Hidden layers, as well as the activation policy for the Hidden->Output layer. The neural network code within tinymind makes no assumptions about its environment. It needs to be provided with template parameters which encapsulate policy.
-
+# Lookup Tables
+Since I didn’t have floating point, I also did not have the luxury of the built in math functions for tanh, sigmoid, etc. To get around this limitation, I tinymind generates and utilized lookup tables (LUTs) for these activation functions ([activationTableGenerator.cpp](https://github.com/intel/cppnnml/blob/master/apps/activation/activationTableGenerator.cpp)). This generator generates header files for every supported activation function and Q-Format resolution. Because we don’t want to generate code we’re not going to use, we need to define preprocessor symbols to compile in the LUT(s) we need. If you look at the compile command you’ll see the following:
+```
+-DTINYMIND_USE_TANH_8_8
+```
+This instructs the compiler to build the tanh activation LUT for the Q-Format type Q8.8, which is what we’re using in this example. We need to do this for every LUT we plan to use.
 # Generating Training Data
 We’ll generate the training data programmatically. The function generateXorTrainingValue is called to generate a single training sample. We use the built-in random number generator to generate the 2 inputs. We generate a random number and then AND it with 0x1. If the random number was even, the result will be 0, if the random number was odd, the result will be a 1.
 ```
