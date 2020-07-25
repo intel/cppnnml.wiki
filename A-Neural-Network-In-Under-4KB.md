@@ -93,7 +93,6 @@ Here I will show how I compiled the example on my Linux box. I’ve also compile
 ```
 mkdir -p ~/xor
 g++ -O3 -o ~/xor/xor xor.cpp xornet.cpp ../../cpp/lookupTables.cpp -DENABLE_OSTREAMS -DTINYMIND_USE_TANH_8_8 -I../../cpp -I../../apps/include
-mv xor.map ~/xor/.
 ```
 To run the example, just cd to ~/xor and run the generated executable file.
 
