@@ -3,10 +3,10 @@ Q-learning is an algorithm in which an agent interacts with its environment and 
 <p align="center">
 [[images/qlearn.png]]
 </p>
-The simplest implementation of Q-learning is referred to as tabular or table-based Q-learning. There are tons of articles, tutorials, etc. already available on the web which describe Q-learning so I won't go into excruciating detail here. Instead, I want to show how efficiently table-base Q-learning can be done using tinymind. In this article, I will describe how tinymind implements Q-learning using C++ templates and fixed-point (Q-format) numbers as well as go thru the [example](https://github.com/intel/cppnnml/blob/master/examples/maze/maze.cpp) in the [repo](https://github.com/intel/cppnnml).
+The simplest implementation of Q-learning is referred to as tabular or table-based Q-learning. There are tons of articles, tutorials, etc. already available on the web which describe Q-learning so I won't go into excruciating detail here. Instead, I want to show how efficiently table-base Q-learning can be done using tinymind. In this article, I will describe how tinymind implements Q-learning using C++ templates and fixed-point (<a href="https://github.com/intel/cppnnml/wiki/Q-Format">Q-format</a>) numbers as well as go thru the <a href="https://github.com/intel/cppnnml/blob/master/examples/maze/maze.cpp">example</a> in the <a href="https://github.com/intel/cppnnml">repo</a>.
 
 # The Maze Problem
-A common table-based Q-learning problem is to train a virtual mouse to find its way out of a maze to get the cheese (reward). Tinymind contains an example program which demonstrates how the Q-learning template library works.
+A common table-based Q-learning problem is to train a virtual mouse to find its way out of a maze to get the cheese (reward). Tinymind contains an <a href="https://github.com/intel/cppnnml/blob/master/examples/maze/maze.cpp">example</a> program which demonstrates how the Q-learning template library works.
 <p align="center">
 [[images/maze.png]]
 </p>
@@ -58,12 +58,12 @@ typedef uint8_t action_t;
 We train the mouse by dropping it into a randomly-selected room (or on the outside of it where the cheese is). The mouse starts off by taking a random action from a list of available actions at each step. The mouse receives a reward only when he finds the cheese (e.g. makes it to position 5 outside the maze). If the mouse is dropped into position 5, he has to learn to stay there and not wander back into the maze.
 
 # Building The Example
-Starting from cppnnml/examples/maze, I will create a directory to hold the executable file and build the example.
+Starting from cppnnml/examples/maze, I will create a directory to hold the executable file and build the <a href="https://github.com/intel/cppnnml/blob/master/examples/maze/maze.cpp">example</a>.
 ```
 mkdir -p ~/maze
 g++ -O3 -o ~/maze/maze maze.cpp mazelearner.cpp -I../../cpp
 ```
-This builds the maze leaner example program and places the executable file at ~/maze. We can now cd into the directory where the executable file was generated and run the example program.
+This builds the maze leaner example program and places the executable file at ~/maze. We can now cd into the directory where the executable file was generated and run the <a href="https://github.com/intel/cppnnml/blob/master/examples/maze/maze.cpp">example</a> program.
 ```
 cd ~/maze
 ./maze
