@@ -62,8 +62,24 @@ ValueType input = (ValueType(state, 0) / MAX_STATE);
 Another way to accomplish this would have been to have 6 input neurons. But, this method works just fine since we have 16 bits of resolution and only 6 states.
 # DQN Neural Network
 The neural network code used is also from cppnnml. To get some insight into how these neural networks work see my articles [here](https://github.com/intel/cppnnml/wiki/Tinymind-Neural-Networks) and [here](https://github.com/intel/cppnnml/wiki/A-Neural-Network-In-Under-4KB). The neural network is trained to predict the Q-value for every action taken from the given state. After the neural network is trained, we then choose the action which contains the highest Q-value (i.e. output neuron 0 == action 0, output neuron 1 == action 1, etc.).
+<p align="center">
+[[images/dqn_nn.png]]
+</p>
+
+<p align="center">
+Figure 1: Neural Network Architecture For DQN Example Maze Solver
+</p>
+
+<p align="center">
+[[images/dqn.png]]
+</p>
+
+<p align="center">
+Figure 2: The Agent Uses A Neural Network To Get/Set Q Values
+</p>
 
 The DQN is defined within [dqn_mazelearner.h](https://github.com/intel/cppnnml/blob/master/examples/dqn_maze/dqn_mazelearner.h).
+
 # Building The Example
 Change directories to the example code at cppnnml/examples/dqn_maze. We create a directory to hold the built executable program and then compile the example. We need to compile the neural network LUT code as we all as define the type(s) of LUTs to compile. In this case, we only need the tanh activation function for a signed Q-format type of Q16.16. See this article for a detailed explanation of how neural networks within cppnnml work.
 ```
@@ -123,6 +139,9 @@ You should see something like this:
 Again, your messages will look slightly different. The first number is the start state and every comma-separated value after that is the random movement of the mouse from room to room. Example: In the first line above we started in room 1, then moved to 3, then 4, then 1, then to 5. Since 5 is our goal state, we stopped. The reason this looks so erratic is for the first 400 iterations of training we make a random decision from our possible actions. Once we get to state 5, we get our reward and stop.
 # Visualizing Training And Testing
 I have included a [Python script](https://github.com/intel/cppnnml/blob/master/examples/dqn_maze/dqn_mazeplot.py) to plot the training and test data. If we plot the training data for start state == 2 (i.e. the mouse is dropped into room 2 at the beginning):
+<p align="center">
+[[images/dqn_2_training.png]]
+</p>
 
 Each line on the graph represents an episode where we’ve randomly placed the mouse into room 2 at the start of the episode. You can see that in the worst case run, we took 18 random moves to find the goal state (state 5). This is because at each step, we’re simply generating a random number to choose from the available actions (i.e. which room should be move to next). If we use the script to plot the testing data for start state == 2:
 
