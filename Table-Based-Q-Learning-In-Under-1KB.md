@@ -59,8 +59,30 @@ You should see something like this:
 5,4,0,4,3,1,3,1,5,
 ```
 Again, your messages will look slightly different. The first number is the start state and every comma-separated value after that is the random movement of the mouse from room to room. Example: In the first line above we started in room 1, then moved to 3, then 4, then 0, then back to 4, then to 5. Since 5 is our goal state, we stopped. The reason this looks so erratic is for the first 400 iterations of training we make a random decision from our possible actions. Once we get to state 5, we get our reward and stop.
+# Visualizing Training And Testing
+I have included a Python script to plot the training and test data. If we plot the training data for start state == 2 (i.e. the mouse is dropped into room 2 at the beginning):
 
-# Tinymind Q-Learner Class Diagram
-The QLearner class is defined in qlearn.hpp, which contains all components (e.g. environment, Q-table, reward policy) necessary for Q-learning process. The following diagram displays the relation of the defined classes to form a Q-Learner. 
+Each line on the graph represents an episode where we've randomly placed the mouse into room 2 at the start of the episode. You can see that in the worst case run, we took 32 random moves to find the goal state (state 5). This is because at each step, we're simply generating a random number to choose from the available actions (i.e. which room should be move to next). If we use the script to plot the testing data for start state == 2:
 
-[[images/qlearn_class.png]]
+You can see that once trained, the Q-learner has learned, thru random experimentation, to follow an optimal path to the goal state: 2->3->4->5.
+
+What happens when we drop the virtual mouse outside of the maze where the cheese is? If we plot the training data:
+
+The mouse is making random decisions during training and so wanders back into the maze in most episodes. After training: 
+
+Our virtual mouse has learned to stay put and get the reward.
+# Determining The Size Of The Q-Learner
+We can determine how much code and data are taken up by the Q-learner by compiling just the machine learner code and using the size program:
+```
+g++ -c mazelearner.cpp -O3 -I../../cpp && mv mazelearner.o ~/maze/.
+cd ~/maze
+size mazelearner.o
+```
+The output you should see is:
+```
+   text    data     bss     dec     hex filename
+    540       8     348     896     380 mazelearner.o
+```
+The total code + data footprint of the Q-learner is 896 bytes. This should allow a table-based Q-learning implementation to fit in any embedded system available today.
+# Conclusion
+Table-based Q-learning can be done very efficiently using the capabilities provided within tinymind. We don't need floating point or fancy interpreted programming languages. One can instantiate a Q-learner using C++ templates and fixed point numbers. Clone the repo and try the example for yourself!
