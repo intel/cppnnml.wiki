@@ -105,7 +105,7 @@ You should see something like this:
 ```
 Again, your messages will look slightly different. The first number is the start state and every comma-separated value after that is the random movement of the mouse from room to room. Example: In the first line above we started in room 1, then moved to 3, then 4, then 0, then back to 4, then to 5. Since 5 is our goal state, we stopped. The reason this looks so erratic is for the first 400 iterations of training we make a random decision from our possible actions. Once we get to state 5, we get our reward and stop.
 # Visualizing Training And Testing
-I have included a Python script to plot the training and test data. If we plot the training data for start state == 2 (i.e. the mouse is dropped into room 2 at the beginning):
+I have included a <a href="https://github.com/intel/cppnnml/blob/master/examples/maze/mazeplot.py">Python script</a> to plot the training and test data. If we plot the training data for start state == 2 (i.e. the mouse is dropped into room 2 at the beginning):
 
 Each line on the graph represents an episode where we've randomly placed the mouse into room 2 at the start of the episode. You can see that in the worst case run, we took 32 random moves to find the goal state (state 5). This is because at each step, we're simply generating a random number to choose from the available actions (i.e. which room should be move to next). If we use the script to plot the testing data for start state == 2:
 <p align="center">
@@ -126,7 +126,7 @@ The mouse is making random decisions during training and so wanders back into th
 Our virtual mouse has learned to stay put and get the reward.
 
 # Determining The Size Of The Q-Learner
-We can determine how much code and data are taken up by the Q-learner by compiling just the machine learner code and using the size program:
+We can determine how much code and data are taken up by the Q-learner by compiling just the machine learner code and using the <a href="https://linux.die.net/man/1/size program">size</a>:
 
 ```
 g++ -c mazelearner.cpp -O3 -I../../cpp && mv mazelearner.o ~/maze/.
