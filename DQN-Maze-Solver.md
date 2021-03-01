@@ -144,6 +144,9 @@ I have included a [Python script](https://github.com/intel/cppnnml/blob/master/e
 </p>
 
 Each line on the graph represents an episode where we’ve randomly placed the mouse into room 2 at the start of the episode. You can see that in the worst case run, we took 18 random moves to find the goal state (state 5). This is because at each step, we’re simply generating a random number to choose from the available actions (i.e. which room should be move to next). If we use the script to plot the testing data for start state == 2:
+<p align="center">
+[[images/dqn_2_test.png]]
+</p>
 
 You can see that after we’ve completed training, the Q-learner has learned an optimal path: 2->3->1->5.
 # Determine The Size Of The Q-Learner
