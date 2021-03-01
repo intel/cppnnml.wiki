@@ -1,18 +1,63 @@
 # Introduction
 Q-learning is an algorithm in which an agent interacts with its environment and collects rewards for taking desirable actions.
-
-The simplest implementation of Q-learning is referred to as tabular or table-based Q-learning. There are tons of articles, tutorials, etc. already available on the web which describe Q-learning so I won't go into excruciating detail here. Instead, I want to show how efficiently table-base Q-learning can be done using tinymind. In this article, I will describe how tinymind implements Q-learning using C++ templates and fixed-point (Q-format) numbers as well as go thru the example in the repo.
+<p align="center">
+[[images/qlearn.png]]
+</p>
+The simplest implementation of Q-learning is referred to as tabular or table-based Q-learning. There are tons of articles, tutorials, etc. already available on the web which describe Q-learning so I won't go into excruciating detail here. Instead, I want to show how efficiently table-base Q-learning can be done using tinymind. In this article, I will describe how tinymind implements Q-learning using C++ templates and fixed-point (Q-format) numbers as well as go thru the [example](https://github.com/intel/cppnnml/blob/master/examples/maze/maze.cpp) in the [repo](https://github.com/intel/cppnnml).
 
 # The Maze Problem
 A common table-based Q-learning problem is to train a virtual mouse to find its way out of a maze to get the cheese (reward). Tinymind contains an example program which demonstrates how the Q-learning template library works.
-
+<p align="center">
+[[images/maze.png]]
+</p>
 In the example program, we define the maze:
 
-We define all of our types in a common header so that we can separate the maze learner code from the training and file management code. I have done this so that we can measure the amount of code and data required for the Q-learner alone. The common header defines the maze as well as the type required to hold states and actions:
+```
+/*
+Q-Learning unit test. Learn the best path out of a simple maze.
 
+
+5 == Outside the maze
+________________________________________________
+|                       |                       |
+|                       |                       |
+|           0           |          1             / 5
+|                       |                       |
+|____________/  ________|__/  __________________|_______________________
+|                       |                       |                       |
+|                       |                        /                      |
+|           4           |          3            |           2           |
+|                        /                      |                       |
+|__/  __________________|_______________________|_______________________|
+    5
+
+
+The paths out of the maze:
+
+0->4->5
+0->4->3->1->5
+1->5
+1->3->4->5
+2->3->1->5
+2->3->4->5
+3->1->5
+3->4->5
+4->5
+4->3->1->5
+```
+
+We define all of our types in a common header so that we can separate the maze learner code from the training and file management code. I have done this so that we can measure the amount of code and data required for the Q-learner alone. The common header defines the maze as well as the type required to hold states and actions:
+```
+// 6 rooms and 6 actions
+#define NUMBER_OF_STATES 6
+#define NUMBER_OF_ACTIONS 6
+
+typedef uint8_t state_t;
+typedef uint8_t action_t;
+```
 We train the mouse by dropping it into a randomly-selected room (or on the outside of it where the cheese is). The mouse starts off by taking a random action from a list of available actions at each step. The mouse receives a reward only when he finds the cheese (e.g. makes it to position 5 outside the maze). If the mouse is dropped into position 5, he has to learn to stay there and not wander back into the maze.
 
-#Building The Example
+# Building The Example
 Starting from cppnnml/examples/maze, I will create a directory to hold the executable file and build the example.
 ```
 mkdir -p ~/maze
@@ -63,26 +108,40 @@ Again, your messages will look slightly different. The first number is the start
 I have included a Python script to plot the training and test data. If we plot the training data for start state == 2 (i.e. the mouse is dropped into room 2 at the beginning):
 
 Each line on the graph represents an episode where we've randomly placed the mouse into room 2 at the start of the episode. You can see that in the worst case run, we took 32 random moves to find the goal state (state 5). This is because at each step, we're simply generating a random number to choose from the available actions (i.e. which room should be move to next). If we use the script to plot the testing data for start state == 2:
-
+<p align="center">
+[[images/maze_training_2.png]]
+</p>
 You can see that once trained, the Q-learner has learned, thru random experimentation, to follow an optimal path to the goal state: 2->3->4->5.
-
+<p align="center">
+[[images/maze_test_2.png]]
+</p>
 What happens when we drop the virtual mouse outside of the maze where the cheese is? If we plot the training data:
-
+<p align="center">
+[[images/maze_training_5.png]]
+</p>
 The mouse is making random decisions during training and so wanders back into the maze in most episodes. After training: 
-
+<p align="center">
+[[images/maze_test_5.png]]
+</p>
 Our virtual mouse has learned to stay put and get the reward.
+
 # Determining The Size Of The Q-Learner
 We can determine how much code and data are taken up by the Q-learner by compiling just the machine learner code and using the size program:
+
 ```
 g++ -c mazelearner.cpp -O3 -I../../cpp && mv mazelearner.o ~/maze/.
 cd ~/maze
 size mazelearner.o
 ```
+
 The output you should see is:
+
 ```
    text    data     bss     dec     hex filename
     540       8     348     896     380 mazelearner.o
 ```
+
 The total code + data footprint of the Q-learner is 896 bytes. This should allow a table-based Q-learning implementation to fit in any embedded system available today.
+
 # Conclusion
 Table-based Q-learning can be done very efficiently using the capabilities provided within tinymind. We don't need floating point or fancy interpreted programming languages. One can instantiate a Q-learner using C++ templates and fixed point numbers. Clone the repo and try the example for yourself!
