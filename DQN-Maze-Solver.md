@@ -54,9 +54,9 @@ struct DQNMazeEnvironment : public tinymind::QLearningEnvironment<state_t, actio
 ...
 static void getInputValues(const StateType state, ValueType *pInputs)
 {
-static const ValueType MAX_STATE = ValueType((NumberOfStates - 1),0);
-ValueType input = (ValueType(state, 0) / MAX_STATE);
-*pInputs = input;
+    static const ValueType MAX_STATE = ValueType((NumberOfStates - 1),0);
+    ValueType input = (ValueType(state, 0) / MAX_STATE);
+    *pInputs = input;
 }
 ```
 Another way to accomplish this would have been to have 6 input neurons. But, this method works just fine since we have 16 bits of resolution and only 6 states.
