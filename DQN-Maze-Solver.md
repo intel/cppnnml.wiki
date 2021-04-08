@@ -83,7 +83,7 @@ The DQN is defined within [dqn_mazelearner.h](https://github.com/intel/cppnnml/b
 # Building The Example
 Change directories to the example code at cppnnml/examples/dqn_maze. We create a directory to hold the built executable program and then compile the example. We need to compile the neural network LUT code as we all as define the type(s) of LUTs to compile. In this case, we only need the tanh activation function for a signed Q-format type of Q16.16. See this article for a detailed explanation of how neural networks within cppnnml work.
 ```
-mkdir -p ~/dqn_maze/dqn_maze
+mkdir -p ~/dqn_maze
 g++ -O3 -o ~/dqn_maze/dqn_maze dqn_maze.cpp dqn_mazelearner.cpp ../../cpp/lookupTables.cpp -I../../cpp -I../../apps/include/ -DTINYMIND_USE_TANH_16_16
 ```
 This builds the maze leaner example program and places the executable file at ~/dqn_maze. We can now cd into the directory where the executable file was generated and run the example program.
