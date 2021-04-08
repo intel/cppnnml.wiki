@@ -31,7 +31,7 @@ Running 10 test cases...
 The Q-Learning unit test also needs the preprocessor symbol, `ENABLE_OSTREAMS`, defined. Since the unit tests uses [Q-Format](https://github.com/intel/cppnnml/wiki/Q-Format) types, we need to define the stream operator for the unit test builds. Starting at the repo base directory, navigate to unit_test/qlearn and issue the following command to compile the unit test:
 ```
 mkdir -p ~/qlearn
-g++ -o qlearn_unit_test qlearn_unit_test.cpp ../../cpp/lookupTables.cpp -DENABLE_OSTREAMS -I../../cpp -I../../apps/include -DTINYMIND_USE_TANH_16_16 -I~/code/boost_1_73_0
+g++ -o ~/qlearn/qlearn_unit_test qlearn_unit_test.cpp ../../cpp/lookupTables.cpp -DENABLE_OSTREAMS -I../../cpp -I../../apps/include -DTINYMIND_USE_TANH_16_16 -I~/code/boost_1_73_0
 ~/qlearn/./qlearn_unit_test
 ```
 Again, you can see that I have installed the Boost C++ libraries version 1.73.0 at ~/code. If you have the libraries installed elsewhere you will need to specify that path. If you have them install under /usr/include/boost, you can leave this include path off of the command line altogether.
