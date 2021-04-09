@@ -18,7 +18,7 @@ g++ -o ~/qformat/qformat_unit_test qformat_unit_test.cpp -DENABLE_OSTREAMS -I../
 ~/qformat/./qformat_unit_test
 ```
 You can see that I have installed the Boost C++ libraries version 1.73.0 at ~/code. If you have the libraries installed 
-elsewhere you will need to specify that path. If you have them installed under /usr/include/boost, you can leave this include path off of the command line altogether.
+elsewhere you will need to specify that path. If you have them installed under /usr/include/boost.
 
 If everything is configured correctly, you should see:
 
